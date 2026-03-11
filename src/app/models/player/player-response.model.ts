@@ -18,15 +18,17 @@ export interface PlayerInfoResponse {
         battles: number; // Количество боёв
         capture_points?: number; // Очки захвата базы (опционально)
       };
-      statistics: { // Общая статистика
+      statistics: {
         all: {
-          battles: number; // Всего боёв
-          wins: number; // Побед
-          damage_dealt: number; // Нанесённый урон
-          hits: number; // Попадания
-          shots: number; // Всего выстрелов
-          max_damage?: number; // Максимальный урон за бой (опционально)
-          max_frags: number; // Максимум уничтоженных за бой
+          battles: number;
+          wins: number;
+          losses?: number;
+          frags?: number;
+          damage_dealt: number;
+          hits: number;
+          shots: number;
+          max_damage?: number;
+          max_frags: number;
         };
       };
     };
@@ -69,6 +71,7 @@ export interface PlayerData {
       battles: number;
       wins: number;
       losses?: number;
+      frags?: number;
       damage_dealt: number;
       hits: number;
       shots: number;

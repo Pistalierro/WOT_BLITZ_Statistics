@@ -69,19 +69,62 @@
         <h3>
           {{ sessionState.sessionActive() ? ('SESSION.STATS.INTERMEDIATE' | translate) : ('SESSION.STATS.FINAL' | translate) }}:
         </h3>
-        <p>{{ 'SESSION.STATS.BATTLES' | translate }}: <span [appOdometer]="intermediateStats.battles">{{ intermediateStats.battles }}</span>
-        </p>
-        <p>{{ 'SESSION.STATS.WINS' | translate }}: <span [appOdometer]="intermediateStats.wins">{{ intermediateStats.wins }}</span></p>
+
         <div class="winRate">
           <p>{{ 'SESSION.STATS.WIN_RATE' | translate }}: &nbsp;</p>
-          <p [appOdometer]="intermediateStats.winRate" [format]="'1.0-2'"
-             [ngClass]="utilsService.getWinRateColor(intermediateStats.winRate)">
-            {{ intermediateStats.avgDamage }}
+          <p
+            [appOdometer]="intermediateStats.winRate"
+            [format]="'1.0-2'"
+            [ngClass]="utilsService.getWinRateColor(intermediateStats.winRate)"
+          >
+            {{ intermediateStats.winRate }}
           </p>
           <p [ngClass]="utilsService.getWinRateColor(intermediateStats.winRate)">%</p>
         </div>
-        <p>{{ 'SESSION.STATS.AVG_DAMAGE' | translate }}:
-          <span [appOdometer]="intermediateStats.avgDamage"></span>
+
+        <p>
+          {{ 'SESSION.STATS.AVG_DAMAGE' | translate }}:
+          <span [appOdometer]="intermediateStats.avgDamage">{{ intermediateStats.avgDamage }}</span>
+        </p>
+
+        <p>
+          {{ 'SESSION.STATS.BATTLES' | translate }}:
+          <span [appOdometer]="intermediateStats.battles">{{ intermediateStats.battles }}</span>
+        </p>
+
+        <p>
+          {{ 'SESSION.STATS.WINS' | translate }}:
+          <span [appOdometer]="intermediateStats.wins">{{ intermediateStats.wins }}</span>
+        </p>
+
+        <p>
+          {{ 'SESSION.STATS.LOSSES' | translate }}:
+          <span [appOdometer]="intermediateStats.losses">{{ intermediateStats.losses }}</span>
+        </p>
+
+        <p>
+          {{ 'SESSION.STATS.AVG_FRAGS' | translate }}:
+          <span [appOdometer]="intermediateStats.avgFrags" [format]="'1.0-2'">
+            {{ intermediateStats.avgFrags }}
+          </span>
+        </p>
+
+        <div class="winRate">
+          <p>{{ 'SESSION.STATS.ACCURACY' | translate }}: &nbsp;</p>
+          <p [appOdometer]="intermediateStats.accuracy" [format]="'1.0-2'">
+            {{ intermediateStats.accuracy }}
+          </p>
+          <p>%</p>
+        </div>
+
+        <p>
+          {{ 'SESSION.STATS.WN8' | translate }}:
+          <span
+            [appOdometer]="intermediateStats.wn8"
+            [ngClass]="utilsService.getWn8Class(intermediateStats.wn8)"
+          >
+            {{ intermediateStats.wn8 }}
+          </span>
         </p>
       </div>
     </div>

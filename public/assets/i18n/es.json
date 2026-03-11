@@ -203,8 +203,12 @@
       "FINAL": "Resultados finales",
       "BATTLES": "Batallas jugadas",
       "WINS": "Victorias",
+      "LOSSES": "Derrotas",
       "WIN_RATE": "Porcentaje de victorias",
-      "AVG_DAMAGE": "Daño medio"
+      "AVG_DAMAGE": "Daño medio",
+      "AVG_FRAGS": "Promedio de destrucciones",
+      "ACCURACY": "Precisión",
+      "WN8": "WN8"
     },
     "TANKS_STATS": {
       "INTERMEDIATE": "Estadísticas intermedias de tanques",

@@ -203,8 +203,12 @@
       "FINAL": "Endergebnisse",
       "BATTLES": "Gespielte Schlachten",
       "WINS": "Siege",
+      "LOSSES": "Niederlagen",
       "WIN_RATE": "Siegquote",
-      "AVG_DAMAGE": "Ø Schd"
+      "AVG_DAMAGE": "Ø Schd",
+      "AVG_FRAGS": "Durchschnittliche Abschüsse",
+      "ACCURACY": "Schussgenauigkeit",
+      "WN8": "WN8"
     },
     "TANKS_STATS": {
       "INTERMEDIATE": "Zwischenstatistik für Panzer",

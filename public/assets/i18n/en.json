@@ -203,8 +203,12 @@
       "FINAL": "Final Results",
       "BATTLES": "Battles Played",
       "WINS": "Wins",
+      "LOSSES": "Losses",
       "WIN_RATE": "Win Rate",
-      "AVG_DAMAGE": "Average Damage"
+      "AVG_DAMAGE": "Average Damage",
+      "AVG_FRAGS": "Average Frags",
+      "ACCURACY": "Accuracy",
+      "WN8": "WN8"
     },
     "TANKS_STATS": {
       "INTERMEDIATE": "Intermediate Tanks Statistics",

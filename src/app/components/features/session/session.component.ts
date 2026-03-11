@@ -65,8 +65,7 @@ export class SessionComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.sessionMonitoring.restoreSession()
-      .then(() => this.sessionMonitoring.monitorSession())
-      .catch(error => console.error('Ошибка при восстановлении сессии:', error));
+      .then(() => this.sessionMonitoring.monitorSession());
   }
 
   ngOnDestroy(): void {
@@ -74,29 +73,16 @@ export class SessionComponent implements OnInit, OnDestroy {
   }
 
   async startSession(): Promise<void> {
-    try {
-      await this.sessionActions.startSession();
-    } catch (error) {
-      console.error('Ошибка при запуске сессии:', error);
-    }
+    await this.sessionActions.startSession();
   }
 
   async updateSession(): Promise<void> {
-    try {
-      await this.sessionActions.updateSession();
-      this.cdr.detectChanges();
-      console.log('Intermediate Stats:', this.sessionState.intermediateStats());
-    } catch (error) {
-      console.error('Ошибка при обновлении сессии:', error);
-    }
+    await this.sessionActions.updateSession();
+    this.cdr.detectChanges();
   }
 
   async endSession(): Promise<void> {
-    try {
-      await this.sessionActions.endSession();
-    } catch (error) {
-      console.error('Ошибка при завершении сессии:', error);
-    }
+    await this.sessionActions.endSession();
   }
 
   toggleFlip(index: number): void {
