@@ -71,6 +71,7 @@ export class TanksService {
 
       try {
         jsonTanksList = await this.tanksDataService.getJsonTanks();
+        // await this.findNewTanks();
       } catch (error: any) {
         console.error('❌ [TanksDataService] Ошибка получения jsonTanks:', error.message);
         jsonTanksList = [];
@@ -191,20 +192,27 @@ export class TanksService {
     }
   }
 
-  async findMissingTanks(): Promise<void> {
+  async findNewTanks(): Promise<void> {
     try {
-      const apiTankIds = await this.tanksDataService.getAllTanksFromApi();
-      let jsonTanksList = await this.syncService.getDataFromAllStorages<TankData[]>('tanks', 'jsonTanks');
-      jsonTanksList = Array.isArray(jsonTanksList) ? jsonTanksList : [];
+      const currentTanks = await this.tanksDataService.getJsonTanks();
+      const tanksWithoutImages = currentTanks.filter(tank => {
+        const normalImage = tank.images?.normal?.trim() ?? '';
+        const previewImage = tank.images?.preview?.trim() ?? '';
 
-      const missingTanks = jsonTanksList.filter(tank => tank.tier === 10 && !apiTankIds.has(tank.tank_id));
+        return !normalImage && !previewImage;
+      });
 
-      console.log(`🚨 [TanksService] Найдено ${missingTanks.length} танков 10 уровня, отсутствующих в API Wargaming:`);
-      console.table(missingTanks);
-      await this.syncService.saveDataToAllStorages('tanks', 'missingTanksTier10', missingTanks);
-
+      console.log(`🖼️ [TanksService] Найдено ${tanksWithoutImages.length} танков без картинок:`);
+      console.table(tanksWithoutImages.map(tank => ({
+        tank_id: tank.tank_id,
+        name: tank.name,
+        tier: tank.tier,
+        nation: tank.nation,
+        type: tank.type,
+        image: tank.images?.normal || tank.images?.preview || ''
+      })));
     } catch (err: any) {
-      console.error(`❌ [TanksService] Ошибка в findMissingTanks: ${err.message}`);
+      console.error(`❌ [TanksService] Ошибка в findNewTanks: ${err.message}`);
     }
   }
 

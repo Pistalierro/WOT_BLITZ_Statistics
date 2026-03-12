@@ -1,6 +1,6 @@
 import {inject, Injectable} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
-import {collection, doc, Firestore, getDoc, setDoc} from '@angular/fire/firestore';
+import {collection, doc, Firestore, setDoc} from '@angular/fire/firestore';
 import {IndexedDbService} from '../../shared/services/data/indexed-db.service';
 import {BattlesByTier, BattlesByWinAvgDamage, BattlesByWinRate, TankData, TankStatsResponse} from '../../models/tank/tanks-response.model';
 import {SyncService} from '../../shared/services/data/sync.service';
@@ -32,35 +32,39 @@ export class TanksDataService {
   async getJsonTanks(): Promise<TankData[]> {
     try {
       const indexedDbTanks = await this.indexedDbService.getDataFromIndexedDB<TankData[]>('tanks', 'jsonTanks');
+      const fileTanks = await this.getTanksFromJsonFile();
 
       if (indexedDbTanks?.data?.length) {
+        if (fileTanks.length && this.hasTankListChanged(indexedDbTanks.data, fileTanks)) {
+          console.log(
+            `🔄 [TanksDataService] tankList.json обновлён: IndexedDB=${indexedDbTanks.data.length}, file=${fileTanks.length}. Обновляем кэш.`
+          );
+
+          await this.syncService.saveDataToAllStorages('tanks', 'jsonTanks', fileTanks);
+          return fileTanks;
+        }
+
         console.log('✅ [TanksDataService] Данные найдены в IndexedDB, используем их.');
         return indexedDbTanks.data;
       }
 
-      const jsonTanks = await this.syncService.getDataFromAllStorages<TankData[]>(
-        'tanks',
-        'jsonTanks',
-        () => this.getTanksFromJsonFile()
-      );
-
-      if (!jsonTanks || jsonTanks.length === 0) {
-        console.warn('⚠️ [TanksDataService] Данные о танках отсутствуют в Firestore.');
-        return [];
+      if (fileTanks.length) {
+        console.log('📂 [TanksDataService] Кэш пуст, используем tankList.json.');
+        await this.syncService.saveDataToAllStorages('tanks', 'jsonTanks', fileTanks);
+        return fileTanks;
       }
 
-      const parentDocRef = doc(this.firestore, 'tanks', 'jsonTanks');
-      const docSnap = await getDoc(parentDocRef);
+      const jsonTanks = await this.syncService.getDataFromAllStorages<TankData[]>('tanks', 'jsonTanks');
 
-      if (!docSnap.exists()) {
-        console.log('🆕 [TanksDataService] Firestore пуст. Сохраняем...');
-        await this.saveJsonTanksToFirestore(jsonTanks);
+      if (!jsonTanks || jsonTanks.length === 0) {
+        console.warn('⚠️ [TanksDataService] Данные о танках отсутствуют.');
+        return [];
       }
 
       await this.indexedDbService.saveDataToIndexedDB('tanks', 'jsonTanks', jsonTanks);
       return jsonTanks;
     } catch (error: any) {
-      console.error('❌ [TanksDataService] Ошибка загрузки танков из Firestore:', error.message);
+      console.error('❌ [TanksDataService] Ошибка загрузки танков:', error.message);
       return [];
     }
   }
@@ -254,6 +258,31 @@ export class TanksDataService {
   getStatPercentage(key: keyof typeof this.maxValues, value: number): number {
     const max = this.getMaxValues(key);
     return (value / max) * 100 || 1; // Обычный расчёт для остальных
+  }
+
+  private hasTankListChanged(cachedTanks: TankData[], fileTanks: TankData[]): boolean {
+    if (cachedTanks.length !== fileTanks.length) {
+      return true;
+    }
+
+    const cachedTanksById = new Map(cachedTanks.map(tank => [tank.tank_id, tank]));
+
+    return fileTanks.some(fileTank => {
+      const cachedTank = cachedTanksById.get(fileTank.tank_id);
+
+      if (!cachedTank) {
+        return true;
+      }
+
+      return (
+        cachedTank.name !== fileTank.name ||
+        cachedTank.nation !== fileTank.nation ||
+        cachedTank.tier !== fileTank.tier ||
+        cachedTank.type !== fileTank.type ||
+        (cachedTank.images?.normal ?? '') !== (fileTank.images?.normal ?? '') ||
+        (cachedTank.images?.preview ?? '') !== (fileTank.images?.preview ?? '')
+      );
+    });
   }
 
 }

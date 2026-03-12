@@ -180,27 +180,18 @@
           display: flex;
           flex-direction: column;
           align-items: center;
-          justify-content: flex-start;
-          padding-top: 8px;
+          justify-content: center;
+          padding: 0 6px;
           z-index: 2;
         }
 
         .tank-icon-centered {
-          @include lg-min {
-            width: $gap * 10;
-          }
-
-          @include lg-md {
-            width: $gap * 8;
-          }
-
-          @include md {
-            width: $gap * 7;
-          }
-
+          max-width: 88%;
+          max-height: 72%;
+          width: auto;
+          height: auto;
           object-fit: contain;
-          margin-top: -$gap;
-          border-radius: 50%;
+          margin-top: 0;
         }
 
         .no-image {
@@ -406,5 +397,4 @@
     font-size: 1.5rem !important;
   }
 }
-
 

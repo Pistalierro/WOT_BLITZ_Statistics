@@ -73,8 +73,7 @@
       "tier": 1,
       "is_premium": false,
       "creditCoeff": 156.4,
-      "images": {
-      },
+      "images": {},
       "description": "No information available from Wargaming's tankopedia for this tank. mediumTank,deprecated,lightTankArtefacts_User,improvedVentilation_class1_user,enhancedVertical_elastic_elements_user,secret"
     },
     "113": {
@@ -2117,13 +2116,13 @@
       "is_premium": false,
       "is_collectible": false,
       "cost": {
-        "price_credit": 0,
+        "price_credit": 1420000,
         "price_gold": 0
       },
-      "description": "(Data not available in Wargaming Tankopedia)",
+      "description": null,
       "images": {
-        "normal": "",
-        "preview": ""
+        "preview": null,
+        "normal": null
       },
       "creditCoeff": null
     },
@@ -3373,8 +3372,8 @@
       },
       "description": "(Data not available in Wargaming Tankopedia)",
       "images": {
-        "normal": "/images/tanks/wz-113.webp",
-        "preview": "/images/tanks/wz-113.webp"
+        "preview": "/images/tanks/wz-113.webp",
+        "normal": "/images/tanks/wz-113.webp"
       },
       "creditCoeff": 80
     },
@@ -4291,7 +4290,7 @@
         "en": "Škoda T 27"
       },
       "nation": "european",
-      "tier": 8,
+      "tier": 9,
       "type": "mediumTank",
       "is_premium": true,
       "is_collectible": false,
@@ -4509,8 +4508,8 @@
       },
       "description": "(Data not available in Wargaming Tankopedia)",
       "images": {
-        "normal": "/images/tanks/is-7.webp",
-        "preview": "/images/tanks/is-7.webp"
+        "preview": "/images/tanks/is-7.webp",
+        "normal": "/images/tanks/is-7.webp"
       },
       "creditCoeff": 80
     },
@@ -4921,6 +4920,28 @@
       },
       "creditCoeff": 46
     },
+    "7777": {
+      "tank_id": 7777,
+      "name": "Type 63",
+      "names": {
+        "en": "Type 63"
+      },
+      "nation": "japan",
+      "tier": 8,
+      "type": "heavyTank",
+      "is_premium": true,
+      "is_collectible": true,
+      "cost": {
+        "price_credit": 0,
+        "price_gold": 0
+      },
+      "description": "(Data not available in Wargaming Tankopedia)",
+      "images": {
+        "normal": "",
+        "preview": ""
+      },
+      "creditCoeff": null
+    },
     "7793": {
       "tank_id": 7793,
       "name": "Annihilator",
@@ -5067,6 +5088,28 @@
         "normal": "https://glossary-na-static.gcdn.co/icons/wotb/current/uploaded/vehicles/hd/GB42_Valentine_AT.png"
       },
       "creditCoeff": 90
+    },
+    "8033": {
+      "tank_id": 8033,
+      "name": "Type 5 Heavy",
+      "names": {
+        "en": "Type 5 Heavy"
+      },
+      "nation": "japan",
+      "tier": 10,
+      "type": "heavyTank",
+      "is_premium": true,
+      "is_collectible": true,
+      "cost": {
+        "price_credit": 0,
+        "price_gold": 0
+      },
+      "description": "(Data not available in Wargaming Tankopedia)",
+      "images": {
+        "normal": "/images/tanks/Type 5 Heavy.webp",
+        "preview": "/images/tanks/Type 5 Heavy.webp"
+      },
+      "creditCoeff": null
     },
     "8049": {
       "tank_id": 8049,
@@ -5238,6 +5281,28 @@
         "normal": "https://glossary-na-static.gcdn.co/icons/wotb/current/uploaded/vehicles/hd/GB39_Universal_CarrierQF2.png"
       },
       "creditCoeff": 110
+    },
+    "8289": {
+      "tank_id": 8289,
+      "name": "Type 95 Ji-Ro",
+      "names": {
+        "en": "Type 95 Ji-Ro"
+      },
+      "nation": "japan",
+      "tier": 8,
+      "type": "AT-SPG",
+      "is_premium": true,
+      "is_collectible": true,
+      "cost": {
+        "price_credit": 0,
+        "price_gold": 0
+      },
+      "description": "(Data not available in Wargaming Tankopedia)",
+      "images": {
+        "normal": "",
+        "preview": ""
+      },
+      "creditCoeff": null
     },
     "8305": {
       "tank_id": 8305,
@@ -5917,8 +5982,8 @@
       },
       "description": "(Data not available in Wargaming Tankopedia)",
       "images": {
-        "normal": "",
-        "preview": ""
+        "normal": "/images/tanks/WZ-114.webp",
+        "preview": "/images/tanks/WZ-114.webp"
       },
       "creditCoeff": null
     },
@@ -6261,8 +6326,8 @@
       },
       "description": "(Data not available in Wargaming Tankopedia)",
       "images": {
-        "normal": "/images/tanks/wz-132-1.webp",
-        "preview": "/images/tanks/wz-132-1.webp"
+        "preview": "/images/tanks/wz-132-1.webp",
+        "normal": "/images/tanks/wz-132-1.webp"
       },
       "creditCoeff": null
     },
@@ -6397,8 +6462,7 @@
     },
     "10609": {
       "tank_id": 10609,
-      "names": {
-      },
+      "names": {},
       "nation": "other",
       "tier": 7,
       "type": "mediumTank",
@@ -6503,8 +6567,7 @@
     },
     "10801": {
       "tank_id": 10801,
-      "names": {
-      },
+      "names": {},
       "nation": "china",
       "tier": 6,
       "type": "AT-SPG",
@@ -6545,8 +6608,7 @@
     },
     "10865": {
       "tank_id": 10865,
-      "names": {
-      },
+      "names": {},
       "nation": "other",
       "tier": 8,
       "type": "mediumTank",
@@ -6666,8 +6728,8 @@
       },
       "description": "(Data not available in Wargaming Tankopedia)",
       "images": {
-        "normal": "",
-        "preview": ""
+        "normal": "/images/tanks/114 SP2.webp",
+        "preview": "/images/tanks/114 SP2.webp"
       },
       "creditCoeff": null
     },
@@ -6695,8 +6757,7 @@
     },
     "11121": {
       "tank_id": 11121,
-      "names": {
-      },
+      "names": {},
       "nation": "other",
       "tier": 9,
       "type": "heavyTank",
@@ -6762,7 +6823,7 @@
         "en": "Kampfpanzer 70"
       },
       "nation": "germany",
-      "tier": 9,
+      "tier": 10,
       "type": "heavyTank",
       "is_premium": true,
       "is_collectible": true,
@@ -6798,12 +6859,9 @@
     },
     "11313": {
       "tank_id": 11313,
-      "name": "Type 58",
-      "names": {
-        "en": "Type 58"
-      },
+      "names": {},
       "nation": "china",
-      "tier": 6,
+      "tier": 7,
       "type": "mediumTank",
       "is_premium": true,
       "is_collectible": true,
@@ -7096,8 +7154,8 @@
       },
       "description": "(Data not available in Wargaming Tankopedia)",
       "images": {
-        "normal": "/images/tanks/bz-75.webp",
-        "preview": "/images/tanks/bz-75.webp"
+        "preview": "/images/tanks/bz-75.webp",
+        "normal": "/images/tanks/bz-75.webp"
       },
       "creditCoeff": null
     },
@@ -7477,8 +7535,8 @@
       },
       "description": "(Data not available in Wargaming Tankopedia)",
       "images": {
-        "normal": "",
-        "preview": ""
+        "normal": "/images/tanks/116-F3.webp",
+        "preview": "/images/tanks/116-F3.webp"
       },
       "creditCoeff": null
     },
@@ -7592,6 +7650,28 @@
       },
       "creditCoeff": null
     },
+    "13169": {
+      "tank_id": 13169,
+      "name": "AC-04 Wedge",
+      "names": {
+        "en": "AC-04 Wedge"
+      },
+      "nation": "other",
+      "tier": 4,
+      "type": "heavyTank",
+      "is_premium": false,
+      "is_collectible": false,
+      "cost": {
+        "price_credit": 0,
+        "price_gold": 0
+      },
+      "description": "(Data not available in Wargaming Tankopedia)",
+      "images": {
+        "normal": "",
+        "preview": ""
+      },
+      "creditCoeff": null
+    },
     "13185": {
       "tank_id": 13185,
       "name": "Vz. 55",
@@ -7609,8 +7689,8 @@
       },
       "description": "(Data not available in Wargaming Tankopedia)",
       "images": {
-        "normal": "/images/tanks/vz.55.webp",
-        "preview": "/images/tanks/vz.55.webp"
+        "preview": "/images/tanks/vz.55.webp",
+        "normal": "/images/tanks/vz.55.webp"
       },
       "creditCoeff": null
     },
@@ -7657,6 +7737,28 @@
         "normal": "https://glossary-na-static.gcdn.co/icons/wotb/current/uploaded/vehicles/hd/T26_E4_SuperPershing.png"
       },
       "creditCoeff": 190
+    },
+    "13425": {
+      "tank_id": 13425,
+      "name": "AC-05 Highlander",
+      "names": {
+        "en": "AC-05 Highlander"
+      },
+      "nation": "other",
+      "tier": 5,
+      "type": "heavyTank",
+      "is_premium": false,
+      "is_collectible": false,
+      "cost": {
+        "price_credit": 0,
+        "price_gold": 0
+      },
+      "description": "(Data not available in Wargaming Tankopedia)",
+      "images": {
+        "normal": "",
+        "preview": ""
+      },
+      "creditCoeff": null
     },
     "13441": {
       "tank_id": 13441,
@@ -7716,6 +7818,28 @@
       "type": "mediumTank",
       "is_premium": true,
       "is_collectible": true,
+      "cost": {
+        "price_credit": 0,
+        "price_gold": 0
+      },
+      "description": "(Data not available in Wargaming Tankopedia)",
+      "images": {
+        "normal": "",
+        "preview": ""
+      },
+      "creditCoeff": null
+    },
+    "13681": {
+      "tank_id": 13681,
+      "name": "AC-06 Ocelote",
+      "names": {
+        "en": "AC-06 Ocelote"
+      },
+      "nation": "other",
+      "tier": 6,
+      "type": "heavyTank",
+      "is_premium": false,
+      "is_collectible": false,
       "cost": {
         "price_credit": 0,
         "price_gold": 0
@@ -7860,6 +7984,28 @@
       },
       "creditCoeff": 80
     },
+    "13937": {
+      "tank_id": 13937,
+      "name": "AC-07 Rebelde",
+      "names": {
+        "en": "AC-07 Rebelde"
+      },
+      "nation": "other",
+      "tier": 7,
+      "type": "heavyTank",
+      "is_premium": false,
+      "is_collectible": false,
+      "cost": {
+        "price_credit": 0,
+        "price_gold": 0
+      },
+      "description": "(Data not available in Wargaming Tankopedia)",
+      "images": {
+        "normal": "",
+        "preview": ""
+      },
+      "creditCoeff": null
+    },
     "13953": {
       "tank_id": 13953,
       "name": "Vz. 44-1",
@@ -7925,6 +8071,28 @@
         "normal": "https://glossary-na-static.gcdn.co/icons/wotb/current/uploaded/vehicles/hd/M48A1.png"
       },
       "creditCoeff": 81
+    },
+    "14129": {
+      "tank_id": 14129,
+      "name": "BZT-70",
+      "names": {
+        "en": "BZT-70"
+      },
+      "nation": "china",
+      "tier": 10,
+      "type": "heavyTank",
+      "is_premium": true,
+      "is_collectible": true,
+      "cost": {
+        "price_credit": 0,
+        "price_gold": 0
+      },
+      "description": "(Data not available in Wargaming Tankopedia)",
+      "images": {
+        "normal": "/images/tanks/BZT 70.webp",
+        "preview": "/images/tanks/BZT 70.webp"
+      },
+      "creditCoeff": null
     },
     "14145": {
       "tank_id": 14145,
@@ -8017,6 +8185,28 @@
         "normal": "https://glossary-na-static.gcdn.co/icons/wotb/current/uploaded/vehicles/hd/Object263.png"
       },
       "creditCoeff": 80
+    },
+    "14385": {
+      "tank_id": 14385,
+      "name": "WZ-120G FT",
+      "names": {
+        "en": "WZ-120G FT"
+      },
+      "nation": "china",
+      "tier": 9,
+      "type": "AT-SPG",
+      "is_premium": true,
+      "is_collectible": true,
+      "cost": {
+        "price_credit": 0,
+        "price_gold": 0
+      },
+      "description": "(Data not available in Wargaming Tankopedia)",
+      "images": {
+        "normal": "",
+        "preview": ""
+      },
+      "creditCoeff": null
     },
     "14449": {
       "tank_id": 14449,
@@ -8233,8 +8423,8 @@
       },
       "description": "(Data not available in Wargaming Tankopedia)",
       "images": {
-        "normal": "/images/tanks/images/tanks/cs-63.webp",
-        "preview": "/images/tanks/images/tanks/cs-63.webp"
+        "preview": "/images/tanks/cs-63.webp",
+        "normal": "/images/tanks/cs-63.webp"
       },
       "creditCoeff": null
     },
@@ -8259,6 +8449,28 @@
         "normal": "https://glossary-na-static.gcdn.co/icons/wotb/current/uploaded/vehicles/hd/T21.png"
       },
       "creditCoeff": 101
+    },
+    "15217": {
+      "tank_id": 15217,
+      "name": "AC-06V Forger",
+      "names": {
+        "en": "AC-06V Forger"
+      },
+      "nation": "other",
+      "tier": 6,
+      "type": "heavyTank",
+      "is_premium": true,
+      "is_collectible": false,
+      "cost": {
+        "price_credit": 0,
+        "price_gold": 0
+      },
+      "description": "(Data not available in Wargaming Tankopedia)",
+      "images": {
+        "normal": "",
+        "preview": ""
+      },
+      "creditCoeff": null
     },
     "15233": {
       "tank_id": 15233,
@@ -8432,8 +8644,7 @@
     },
     "15729": {
       "tank_id": 15729,
-      "names": {
-      },
+      "names": {},
       "nation": "other",
       "tier": 8,
       "type": "mediumTank",
@@ -8641,8 +8852,7 @@
     },
     "16241": {
       "tank_id": 16241,
-      "names": {
-      },
+      "names": {},
       "nation": "other",
       "tier": 7,
       "type": "heavyTank",
@@ -8746,8 +8956,7 @@
     },
     "16513": {
       "tank_id": 16513,
-      "names": {
-      },
+      "names": {},
       "nation": "european",
       "tier": 8,
       "type": "AT-SPG",
@@ -9257,8 +9466,8 @@
       },
       "description": "(Data not available in Wargaming Tankopedia)",
       "images": {
-        "normal": "/images/tanks/rinoceronte.webp",
-        "preview": "/images/tanks/rinoceronte.webp"
+        "preview": "/images/tanks/rinoceronte.webp",
+        "normal": "/images/tanks/rinoceronte.webp"
       },
       "creditCoeff": null
     },
@@ -9364,8 +9573,8 @@
       },
       "description": "(Data not available in Wargaming Tankopedia)",
       "images": {
-        "normal": "",
-        "preview": ""
+        "normal": "/images/tanks/Lion.webp",
+        "preview": "/images/tanks/Lion.webp"
       },
       "creditCoeff": null
     },
@@ -9470,6 +9679,28 @@
       "type": "heavyTank",
       "is_premium": true,
       "is_collectible": true,
+      "cost": {
+        "price_credit": 0,
+        "price_gold": 0
+      },
+      "description": "(Data not available in Wargaming Tankopedia)",
+      "images": {
+        "normal": "",
+        "preview": ""
+      },
+      "creditCoeff": null
+    },
+    "18305": {
+      "tank_id": 18305,
+      "name": "SDP 40 Zadymka",
+      "names": {
+        "en": "SDP 40 Zadymka"
+      },
+      "nation": "european",
+      "tier": 5,
+      "type": "AT-SPG",
+      "is_premium": false,
+      "is_collectible": false,
       "cost": {
         "price_credit": 0,
         "price_gold": 0
@@ -9588,6 +9819,28 @@
       },
       "creditCoeff": null
     },
+    "18561": {
+      "tank_id": 18561,
+      "name": "SDP 44 Burza",
+      "names": {
+        "en": "SDP 44 Burza"
+      },
+      "nation": "european",
+      "tier": 6,
+      "type": "AT-SPG",
+      "is_premium": false,
+      "is_collectible": false,
+      "cost": {
+        "price_credit": 0,
+        "price_gold": 0
+      },
+      "description": "(Data not available in Wargaming Tankopedia)",
+      "images": {
+        "normal": "",
+        "preview": ""
+      },
+      "creditCoeff": null
+    },
     "18689": {
       "tank_id": 18689,
       "name": "T-70/57",
@@ -9657,6 +9910,28 @@
       "type": "mediumTank",
       "is_premium": true,
       "is_collectible": true,
+      "cost": {
+        "price_credit": 0,
+        "price_gold": 0
+      },
+      "description": "(Data not available in Wargaming Tankopedia)",
+      "images": {
+        "normal": "",
+        "preview": ""
+      },
+      "creditCoeff": null
+    },
+    "18817": {
+      "tank_id": 18817,
+      "name": "SDP 57 Gowika",
+      "names": {
+        "en": "SDP 57 Gowika"
+      },
+      "nation": "european",
+      "tier": 7,
+      "type": "AT-SPG",
+      "is_premium": false,
+      "is_collectible": false,
       "cost": {
         "price_credit": 0,
         "price_gold": 0
@@ -9789,6 +10064,28 @@
       },
       "creditCoeff": null
     },
+    "19073": {
+      "tank_id": 19073,
+      "name": "SDP 58 Kilana",
+      "names": {
+        "en": "SDP 58 Kilana"
+      },
+      "nation": "european",
+      "tier": 8,
+      "type": "AT-SPG",
+      "is_premium": false,
+      "is_collectible": false,
+      "cost": {
+        "price_credit": 0,
+        "price_gold": 0
+      },
+      "description": "(Data not available in Wargaming Tankopedia)",
+      "images": {
+        "normal": "",
+        "preview": ""
+      },
+      "creditCoeff": null
+    },
     "19217": {
       "tank_id": 19217,
       "name": "Grille 15",
@@ -9891,6 +10188,28 @@
       },
       "creditCoeff": null
     },
+    "19329": {
+      "tank_id": 19329,
+      "name": "SDP 60 Gonkiewicza",
+      "names": {
+        "en": "SDP 60 Gonkiewicza"
+      },
+      "nation": "european",
+      "tier": 9,
+      "type": "AT-SPG",
+      "is_premium": false,
+      "is_collectible": false,
+      "cost": {
+        "price_credit": 0,
+        "price_gold": 0
+      },
+      "description": "(Data not available in Wargaming Tankopedia)",
+      "images": {
+        "normal": "",
+        "preview": ""
+      },
+      "creditCoeff": null
+    },
     "19473": {
       "tank_id": 19473,
       "name": "Krupp-38(D)",
@@ -9972,6 +10291,50 @@
         "normal": "https://glossary-na-static.gcdn.co/icons/wotb/current/uploaded/vehicles/hd/GB_Vickers_Light_105.png"
       },
       "creditCoeff": 84
+    },
+    "19569": {
+      "tank_id": 19569,
+      "name": "AC-09V Sterope",
+      "names": {
+        "en": "AC-09V Sterope"
+      },
+      "nation": "other",
+      "tier": 9,
+      "type": "heavyTank",
+      "is_premium": true,
+      "is_collectible": true,
+      "cost": {
+        "price_credit": 0,
+        "price_gold": 0
+      },
+      "description": "(Data not available in Wargaming Tankopedia)",
+      "images": {
+        "normal": "",
+        "preview": ""
+      },
+      "creditCoeff": null
+    },
+    "19585": {
+      "tank_id": 19585,
+      "name": "NC 70 Błyskawica",
+      "names": {
+        "en": "NC 70 Błyskawica"
+      },
+      "nation": "european",
+      "tier": 10,
+      "type": "AT-SPG",
+      "is_premium": false,
+      "is_collectible": false,
+      "cost": {
+        "price_credit": 0,
+        "price_gold": 0
+      },
+      "description": "(Data not available in Wargaming Tankopedia)",
+      "images": {
+        "normal": "/images/tanks/NC 70 Błyskawica.webp",
+        "preview": "/images/tanks/NC 70 Błyskawica.webp"
+      },
+      "creditCoeff": null
     },
     "19713": {
       "tank_id": 19713,
@@ -10074,6 +10437,50 @@
         "normal": "https://glossary-na-static.gcdn.co/icons/wotb/current/uploaded/vehicles/hd/GB_Vickers_Cruiser.png"
       },
       "creditCoeff": 90
+    },
+    "19825": {
+      "tank_id": 19825,
+      "name": "AC-10 Atlas",
+      "names": {
+        "en": "AC-10 Atlas"
+      },
+      "nation": "other",
+      "tier": 10,
+      "type": "heavyTank",
+      "is_premium": false,
+      "is_collectible": false,
+      "cost": {
+        "price_credit": 0,
+        "price_gold": 0
+      },
+      "description": "(Data not available in Wargaming Tankopedia)",
+      "images": {
+        "normal": "",
+        "preview": ""
+      },
+      "creditCoeff": null
+    },
+    "19841": {
+      "tank_id": 19841,
+      "name": "SDP wz 66 Grom",
+      "names": {
+        "en": "SDP wz 66 Grom"
+      },
+      "nation": "european",
+      "tier": 8,
+      "type": "AT-SPG",
+      "is_premium": true,
+      "is_collectible": true,
+      "cost": {
+        "price_credit": 0,
+        "price_gold": 0
+      },
+      "description": "(Data not available in Wargaming Tankopedia)",
+      "images": {
+        "normal": "",
+        "preview": ""
+      },
+      "creditCoeff": null
     },
     "19969": {
       "tank_id": 19969,
@@ -10180,6 +10587,50 @@
       },
       "creditCoeff": 80
     },
+    "20081": {
+      "tank_id": 20081,
+      "name": "AC-09 Celeno",
+      "names": {
+        "en": "AC-09 Celeno"
+      },
+      "nation": "other",
+      "tier": 9,
+      "type": "heavyTank",
+      "is_premium": false,
+      "is_collectible": false,
+      "cost": {
+        "price_credit": 0,
+        "price_gold": 0
+      },
+      "description": "(Data not available in Wargaming Tankopedia)",
+      "images": {
+        "normal": "",
+        "preview": ""
+      },
+      "creditCoeff": null
+    },
+    "20097": {
+      "tank_id": 20097,
+      "name": "Felice",
+      "names": {
+        "en": "Felice"
+      },
+      "nation": "european",
+      "tier": 10,
+      "type": "heavyTank",
+      "is_premium": true,
+      "is_collectible": true,
+      "cost": {
+        "price_credit": 0,
+        "price_gold": 0
+      },
+      "description": "(Data not available in Wargaming Tankopedia)",
+      "images": {
+        "normal": "/images/tanks/Felice.webp",
+        "preview": "/images/tanks/Felice.webp"
+      },
+      "creditCoeff": null
+    },
     "20257": {
       "tank_id": 20257,
       "name": "XM551 Sheridan",
@@ -10243,6 +10694,28 @@
         "normal": "https://glossary-na-static.gcdn.co/icons/wotb/current/uploaded/vehicles/hd/GB94_Centurion_Mk5-1_RAAC.png"
       },
       "creditCoeff": 170
+    },
+    "20337": {
+      "tank_id": 20337,
+      "name": "AC-08 Taygete",
+      "names": {
+        "en": "AC-08 Taygete"
+      },
+      "nation": "other",
+      "tier": 8,
+      "type": "heavyTank",
+      "is_premium": false,
+      "is_collectible": false,
+      "cost": {
+        "price_credit": 0,
+        "price_gold": 0
+      },
+      "description": "(Data not available in Wargaming Tankopedia)",
+      "images": {
+        "normal": "",
+        "preview": ""
+      },
+      "creditCoeff": null
     },
     "20481": {
       "tank_id": 20481,
@@ -10344,6 +10817,28 @@
       "images": {
         "preview": "/api/bs-cache/tank-icons/https%3A%2F%2Fglossary-na-static.gcdn.co%2Ficons%2Fwotb%2Fcurrent%2Fuploaded%2Fvehicles%2Fhd_thumbnail%2FGB99_Turtle_Mk1.png",
         "normal": "https://glossary-na-static.gcdn.co/icons/wotb/current/uploaded/vehicles/hd/GB99_Turtle_Mk1.png"
+      },
+      "creditCoeff": null
+    },
+    "20593": {
+      "tank_id": 20593,
+      "name": "AC-08V Pleione",
+      "names": {
+        "en": "AC-08V Pleione"
+      },
+      "nation": "other",
+      "tier": 8,
+      "type": "heavyTank",
+      "is_premium": true,
+      "is_collectible": true,
+      "cost": {
+        "price_credit": 0,
+        "price_gold": 0
+      },
+      "description": "(Data not available in Wargaming Tankopedia)",
+      "images": {
+        "normal": "",
+        "preview": ""
       },
       "creditCoeff": null
     },
@@ -10453,6 +10948,25 @@
       },
       "creditCoeff": 145
     },
+    "20849": {
+      "tank_id": 20849,
+      "names": {},
+      "nation": "other",
+      "tier": 9,
+      "type": "mediumTank",
+      "is_premium": true,
+      "is_collectible": true,
+      "cost": {
+        "price_credit": 0,
+        "price_gold": 0
+      },
+      "description": "(Data not available in Wargaming Tankopedia)",
+      "images": {
+        "normal": "",
+        "preview": ""
+      },
+      "creditCoeff": null
+    },
     "20993": {
       "tank_id": 20993,
       "name": "T-2020",
@@ -10528,8 +11042,8 @@
       },
       "description": "(Data not available in Wargaming Tankopedia)",
       "images": {
-        "normal": "/images/tanks/projet_murat.webp",
-        "preview": "/images/tanks/projet_murat.webp"
+        "preview": "/images/tanks/projet_murat.webp",
+        "normal": "/images/tanks/projet_murat.webp"
       },
       "creditCoeff": null
     },
@@ -10552,6 +11066,28 @@
         "normal": "https://glossary-na-static.gcdn.co/icons/wotb/current/uploaded/vehicles/hd/GB40_Gun_Carrier_BP.png"
       },
       "creditCoeff": 145
+    },
+    "21105": {
+      "tank_id": 21105,
+      "name": "AC-07V Merope",
+      "names": {
+        "en": "AC-07V Merope"
+      },
+      "nation": "other",
+      "tier": 7,
+      "type": "heavyTank",
+      "is_premium": true,
+      "is_collectible": true,
+      "cost": {
+        "price_credit": 0,
+        "price_gold": 0
+      },
+      "description": "(Data not available in Wargaming Tankopedia)",
+      "images": {
+        "normal": "",
+        "preview": ""
+      },
+      "creditCoeff": null
     },
     "21249": {
       "tank_id": 21249,
@@ -10653,6 +11189,28 @@
       },
       "creditCoeff": null
     },
+    "21361": {
+      "tank_id": 21361,
+      "name": "Herdbreaker",
+      "names": {
+        "en": "Herdbreaker"
+      },
+      "nation": "other",
+      "tier": 9,
+      "type": "mediumTank",
+      "is_premium": true,
+      "is_collectible": true,
+      "cost": {
+        "price_credit": 0,
+        "price_gold": 0
+      },
+      "description": "(Data not available in Wargaming Tankopedia)",
+      "images": {
+        "normal": "",
+        "preview": ""
+      },
+      "creditCoeff": null
+    },
     "21505": {
       "tank_id": 21505,
       "name": "T-44-85",
@@ -10680,7 +11238,7 @@
         "en": "E 75 TS"
       },
       "nation": "germany",
-      "tier": 8,
+      "tier": 9,
       "type": "heavyTank",
       "is_premium": true,
       "is_collectible": true,
@@ -10752,6 +11310,25 @@
       "images": {
         "preview": "/api/bs-cache/tank-icons/https%3A%2F%2Fglossary-na-static.gcdn.co%2Ficons%2Fwotb%2Fcurrent%2Fuploaded%2Fvehicles%2Fhd_thumbnail%2FGB63_TOG_II_BP.png",
         "normal": "https://glossary-na-static.gcdn.co/icons/wotb/current/uploaded/vehicles/hd/GB63_TOG_II_BP.png"
+      },
+      "creditCoeff": null
+    },
+    "21617": {
+      "tank_id": 21617,
+      "names": {},
+      "nation": "other",
+      "tier": 8,
+      "type": "mediumTank",
+      "is_premium": true,
+      "is_collectible": true,
+      "cost": {
+        "price_credit": 0,
+        "price_gold": 0
+      },
+      "description": "(Data not available in Wargaming Tankopedia)",
+      "images": {
+        "normal": "",
+        "preview": ""
       },
       "creditCoeff": null
     },
@@ -10961,6 +11538,28 @@
       },
       "creditCoeff": null
     },
+    "22129": {
+      "tank_id": 22129,
+      "name": "AC-110 Teichos",
+      "names": {
+        "en": "AC-110 Teichos"
+      },
+      "nation": "other",
+      "tier": 10,
+      "type": "mediumTank",
+      "is_premium": true,
+      "is_collectible": true,
+      "cost": {
+        "price_credit": 0,
+        "price_gold": 0
+      },
+      "description": "(Data not available in Wargaming Tankopedia)",
+      "images": {
+        "normal": "",
+        "preview": ""
+      },
+      "creditCoeff": null
+    },
     "22273": {
       "tank_id": 22273,
       "name": "Object 260",
@@ -11024,10 +11623,7 @@
     },
     "22337": {
       "tank_id": 22337,
-      "name": "Sentinelle",
-      "names": {
-        "en": "Sentinelle"
-      },
+      "names": {},
       "nation": "france",
       "tier": 8,
       "type": "heavyTank",
@@ -11135,6 +11731,29 @@
       "type": "heavyTank",
       "is_premium": true,
       "is_collectible": false,
+      "cost": {
+        "price_credit": 0,
+        "price_gold": 0
+      },
+      "description": "(Data not available in Wargaming Tankopedia)",
+      "images": {
+        "normal": "",
+        "preview": ""
+      },
+      "creditCoeff": null
+    },
+    "22641": {
+      "tank_id": 22641,
+      "name": "Convoyer",
+      "names": {
+        "en": "Convoyer",
+        "ru": "Конвоир"
+      },
+      "nation": "other",
+      "tier": 8,
+      "type": "heavyTank",
+      "is_premium": true,
+      "is_collectible": true,
       "cost": {
         "price_credit": 0,
         "price_gold": 0
@@ -11826,6 +12445,28 @@
       },
       "creditCoeff": null
     },
+    "24913": {
+      "tank_id": 24913,
+      "name": "Nemesis",
+      "names": {
+        "en": "Nemesis"
+      },
+      "nation": "uk",
+      "tier": 8,
+      "type": "mediumTank",
+      "is_premium": true,
+      "is_collectible": true,
+      "cost": {
+        "price_credit": 0,
+        "price_gold": 0
+      },
+      "description": "(Data not available in Wargaming Tankopedia)",
+      "images": {
+        "normal": "",
+        "preview": ""
+      },
+      "creditCoeff": null
+    },
     "25089": {
       "tank_id": 25089,
       "name": "Object 752",
@@ -11862,6 +12503,50 @@
       "images": {
         "preview": "/api/bs-cache/tank-icons/https%3A%2F%2Fglossary-na-static.gcdn.co%2Ficons%2Fwotb%2Fcurrent%2Fuploaded%2Fvehicles%2Fhd_thumbnail%2FG_VK3502_BP.png",
         "normal": "https://glossary-na-static.gcdn.co/icons/wotb/current/uploaded/vehicles/hd/G_VK3502_BP.png"
+      },
+      "creditCoeff": null
+    },
+    "25121": {
+      "tank_id": 25121,
+      "name": "M46 Jaguar",
+      "names": {
+        "en": "M46 Jaguar"
+      },
+      "nation": "usa",
+      "tier": 9,
+      "type": "mediumTank",
+      "is_premium": true,
+      "is_collectible": true,
+      "cost": {
+        "price_credit": 0,
+        "price_gold": 0
+      },
+      "description": "(Data not available in Wargaming Tankopedia)",
+      "images": {
+        "normal": "",
+        "preview": ""
+      },
+      "creditCoeff": null
+    },
+    "25169": {
+      "tank_id": 25169,
+      "name": "GSOR the TANK",
+      "names": {
+        "en": "GSOR the TANK"
+      },
+      "nation": "uk",
+      "tier": 10,
+      "type": "heavyTank",
+      "is_premium": true,
+      "is_collectible": true,
+      "cost": {
+        "price_credit": 0,
+        "price_gold": 0
+      },
+      "description": "(Data not available in Wargaming Tankopedia)",
+      "images": {
+        "normal": "/images/tanks/GSOR the TANK.webp",
+        "preview": "/images/tanks/GSOR the TANK.webp"
       },
       "creditCoeff": null
     },
@@ -11925,8 +12610,7 @@
     },
     "25601": {
       "tank_id": 25601,
-      "names": {
-      },
+      "names": {},
       "nation": "ussr",
       "tier": 7,
       "type": "heavyTank",
@@ -11999,8 +12683,8 @@
       },
       "description": "(Data not available in Wargaming Tankopedia)",
       "images": {
-        "normal": "/images/tanks/obj._777.webp",
-        "preview": "/images/tanks/obj._777.webp"
+        "preview": "/images/tanks/obj._777.webp",
+        "normal": "/images/tanks/obj._777.webp"
       },
       "creditCoeff": null
     },
@@ -12136,12 +12820,9 @@
     },
     "26385": {
       "tank_id": 26385,
-      "name": "Tiger I",
-      "names": {
-        "en": "Tiger I"
-      },
+      "names": {},
       "nation": "germany",
-      "tier": 6,
+      "tier": 7,
       "type": "heavyTank",
       "is_premium": true,
       "is_collectible": true,
@@ -12177,13 +12858,9 @@
     },
     "26625": {
       "tank_id": 26625,
-      "name": "T-34-85",
-      "names": {
-        "en": "T-34-85",
-        "ru": "Т-34-85"
-      },
+      "names": {},
       "nation": "ussr",
-      "tier": 6,
+      "tier": 7,
       "type": "mediumTank",
       "is_premium": true,
       "is_collectible": true,
@@ -12365,6 +13042,29 @@
       "images": {
         "preview": "/api/bs-cache/tank-icons/https%3A%2F%2Fglossary-na-static.gcdn.co%2Ficons%2Fwotb%2Fcurrent%2Fuploaded%2Fvehicles%2Fhd_thumbnail%2FM6E2V2_BP.png",
         "normal": "https://glossary-na-static.gcdn.co/icons/wotb/current/uploaded/vehicles/hd/M6E2V2_BP.png"
+      },
+      "creditCoeff": null
+    },
+    "27393": {
+      "tank_id": 27393,
+      "name": "Object Kust",
+      "names": {
+        "en": "Object Kust",
+        "ru": "Объект «Куст»"
+      },
+      "nation": "ussr",
+      "tier": 8,
+      "type": "AT-SPG",
+      "is_premium": true,
+      "is_collectible": true,
+      "cost": {
+        "price_credit": 0,
+        "price_gold": 0
+      },
+      "description": "(Data not available in Wargaming Tankopedia)",
+      "images": {
+        "normal": "",
+        "preview": ""
       },
       "creditCoeff": null
     },
@@ -12591,10 +13291,7 @@
     },
     "28689": {
       "tank_id": 28689,
-      "name": "Rheinmetall Panzerwagen",
-      "names": {
-        "en": "Rheinmetall Panzerwagen"
-      },
+      "names": {},
       "nation": "germany",
       "tier": 10,
       "type": "lightTank",
@@ -12628,8 +13325,8 @@
       },
       "description": "(Data not available in Wargaming Tankopedia)",
       "images": {
-        "normal": "/images/tanks/xm66f.webp",
-        "preview": "/images/tanks/xm66f.webp"
+        "preview": "/images/tanks/xm66f.webp",
+        "normal": "/images/tanks/xm66f.webp"
       },
       "creditCoeff": null
     },
@@ -12650,8 +13347,8 @@
       },
       "description": "(Data not available in Wargaming Tankopedia)",
       "images": {
-        "normal": "",
-        "preview": ""
+        "normal": "/images/tanks/Waffen F1.0.webp",
+        "preview": "/images/tanks/Waffen F1.0.webp"
       },
       "creditCoeff": null
     },
@@ -12662,8 +13359,30 @@
         "en": "Sherman Easy 8"
       },
       "nation": "usa",
-      "tier": 6,
+      "tier": 7,
       "type": "mediumTank",
+      "is_premium": true,
+      "is_collectible": true,
+      "cost": {
+        "price_credit": 0,
+        "price_gold": 0
+      },
+      "description": "(Data not available in Wargaming Tankopedia)",
+      "images": {
+        "normal": "",
+        "preview": ""
+      },
+      "creditCoeff": null
+    },
+    "29201": {
+      "tank_id": 29201,
+      "name": "Tiger-Maus",
+      "names": {
+        "en": "Tiger-Maus"
+      },
+      "nation": "germany",
+      "tier": 9,
+      "type": "heavyTank",
       "is_premium": true,
       "is_collectible": true,
       "cost": {
@@ -12688,6 +13407,102 @@
       "type": "heavyTank",
       "is_premium": true,
       "is_collectible": false,
+      "cost": {
+        "price_credit": 0,
+        "price_gold": 0
+      },
+      "description": "(Data not available in Wargaming Tankopedia)",
+      "images": {
+        "normal": "",
+        "preview": ""
+      },
+      "creditCoeff": null
+    },
+    "29457": {
+      "tank_id": 29457,
+      "name": "VK 19.02“闪送宝”",
+      "names": {
+        "en": "VK 19.02“闪送宝”"
+      },
+      "nation": "germany",
+      "tier": 8,
+      "type": "lightTank",
+      "is_premium": true,
+      "is_collectible": true,
+      "cost": {
+        "price_credit": 0,
+        "price_gold": 0
+      },
+      "description": "(Data not available in Wargaming Tankopedia)",
+      "images": {
+        "normal": "",
+        "preview": ""
+      },
+      "creditCoeff": null
+    },
+    "29473": {
+      "tank_id": 29473,
+      "name": "ATAC",
+      "names": {
+        "en": "ATAC"
+      },
+      "nation": "usa",
+      "tier": 9,
+      "type": "lightTank",
+      "is_premium": true,
+      "is_collectible": true,
+      "cost": {
+        "price_credit": 0,
+        "price_gold": 0
+      },
+      "description": "(Data not available in Wargaming Tankopedia)",
+      "images": {
+        "normal": "",
+        "preview": ""
+      },
+      "creditCoeff": null
+    },
+    "29713": {
+      "tank_id": 29713,
+      "name": "KJPZ TIII Jäger",
+      "names": {
+        "en": "KJPZ TIII Jäger"
+      },
+      "nation": "germany",
+      "tier": 9,
+      "type": "AT-SPG",
+      "is_premium": true,
+      "is_collectible": true,
+      "cost": {
+        "price_credit": 0,
+        "price_gold": 0
+      },
+      "description": "(Data not available in Wargaming Tankopedia)",
+      "images": {
+        "normal": "",
+        "preview": ""
+      },
+      "creditCoeff": null
+    },
+    "30481": {
+      "tank_id": 30481,
+      "name": "Kampfpanzer 70 Missile",
+      "names": {
+        "en": "Kampfpanzer 70 Missile",
+        "ru": "Kampfpanzer 70 Ракетный",
+        "pl": "Raketenkampfpanzer 70",
+        "cs": "Raketenkampfpanzer 70",
+        "tr": "Raketenkampfpanzer 70",
+        "zh_cn": "Raketenkampfpanzer 70",
+        "es": "Raketenkampfpanzer 70",
+        "de": "Raketenkampfpanzer 70",
+        "fr": "Raketenkampfpanzer 70"
+      },
+      "nation": "germany",
+      "tier": 10,
+      "type": "heavyTank",
+      "is_premium": true,
+      "is_collectible": true,
       "cost": {
         "price_credit": 0,
         "price_gold": 0
@@ -14446,6 +15261,6 @@
   },
   "status": "ok",
   "meta": {
-    "count": 675
+    "count": 713
   }
 }

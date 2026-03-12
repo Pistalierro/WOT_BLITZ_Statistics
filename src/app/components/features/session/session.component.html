@@ -70,6 +70,11 @@
           {{ sessionState.sessionActive() ? ('SESSION.STATS.INTERMEDIATE' | translate) : ('SESSION.STATS.FINAL' | translate) }}:
         </h3>
 
+        <p>
+          {{ 'SESSION.STATS.BATTLES' | translate }}:
+          <span [appOdometer]="intermediateStats.battles">{{ intermediateStats.battles }}</span>
+        </p>
+
         <div class="winRate">
           <p>{{ 'SESSION.STATS.WIN_RATE' | translate }}: &nbsp;</p>
           <p
@@ -88,8 +93,13 @@
         </p>
 
         <p>
-          {{ 'SESSION.STATS.BATTLES' | translate }}:
-          <span [appOdometer]="intermediateStats.battles">{{ intermediateStats.battles }}</span>
+          {{ 'SESSION.STATS.WN8' | translate }}:
+          <span
+            [appOdometer]="intermediateStats.wn8"
+            [ngClass]="utilsService.getWn8Class(intermediateStats.wn8)"
+          >
+            {{ intermediateStats.wn8 }}
+          </span>
         </p>
 
         <p>
@@ -117,15 +127,6 @@
           <p>%</p>
         </div>
 
-        <p>
-          {{ 'SESSION.STATS.WN8' | translate }}:
-          <span
-            [appOdometer]="intermediateStats.wn8"
-            [ngClass]="utilsService.getWn8Class(intermediateStats.wn8)"
-          >
-            {{ intermediateStats.wn8 }}
-          </span>
-        </p>
       </div>
     </div>
 
