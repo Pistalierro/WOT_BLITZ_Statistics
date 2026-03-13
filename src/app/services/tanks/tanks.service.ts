@@ -40,7 +40,10 @@ export class TanksService {
 
     effect(() => {
       const accountId = this.playerStoreService.accountIdSignal();
-      if (accountId) {
+      const playerData = this.playerStoreService.playerDataSignal();
+      const hasResolvedPlayer = !!playerData && playerData.account_id === accountId;
+
+      if (accountId && hasResolvedPlayer) {
         queueMicrotask(() => {
           void this.getTanksData(accountId);
         });
@@ -152,12 +155,20 @@ export class TanksService {
 
   async getTanksProps(tankId: number): Promise<TankProfile | null> {
     try {
-      const tankFullInfo = await this.tanksDataService.getTankProfile(tankId);
-      if (!tankFullInfo) return null;
-
       await this.getSelectedTanksStatistics(tankId);
 
+      const selectedTank = this.selectedTankData();
+      if (!selectedTank) {
+        this.tankFullInfo.set(null);
+        return null;
+      }
+
+      const tankFullInfo = await this.tanksDataService.getTankProfile(tankId);
       this.tankFullInfo.set(tankFullInfo);
+      if (!tankFullInfo) {
+        return null;
+      }
+
       console.log(tankFullInfo);
       await this.syncService.saveDataToAllStorages('tanks', 'tankFullInfo', tankFullInfo);
 
@@ -172,7 +183,8 @@ export class TanksService {
     try {
       const playerTankList = this.tanksList();
 
-      if (!playerTankList) {
+      if (!playerTankList?.length) {
+        this.selectedTankData.set(null);
         console.log('❌ Отсутствует список танков у игрока');
         return;
       }
@@ -180,6 +192,7 @@ export class TanksService {
       const selectedTankStatistics = playerTankList.find(tank => tank.tank_id === tankId);
 
       if (!selectedTankStatistics) {
+        this.selectedTankData.set(null);
         console.log(`⚠️ Не найден танк с ID ${tankId}`);
         return;
       }

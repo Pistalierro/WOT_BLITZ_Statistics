@@ -13,11 +13,17 @@ export const tankResolver: ResolveFn<TankProfile | null> = (route) => {
     switchMap((tank) => {
       if (tank) {
         return of(tank); // Если танк найден — передаем в компонент
-      } else {
-        console.warn(`❌ Танка с ID ${tankId} не существует. Редирект на /players/tanks`);
-        router.navigate(['/players/tanks']); // Редиректим в правильный путь
-        return of(null); // Чтобы не было ошибки в компоненте
       }
+
+      const selectedTank = tanksService.selectedTankData();
+      if (selectedTank) {
+        console.warn(`⚠️ Профиль танка ${tankId} отсутствует в WG vehicleprofile. Открываем страницу без блока характеристик.`);
+        return of(null);
+      }
+
+      console.warn(`❌ Танка с ID ${tankId} нет в списке игрока. Редирект на /players/tanks`);
+      router.navigate(['/players/tanks']);
+      return of(null);
     }),
     catchError(() => {
       console.error(`❌ Ошибка загрузки танка ${tankId}. Редирект на /players/tanks`);

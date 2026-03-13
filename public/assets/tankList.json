@@ -6153,8 +6153,8 @@
       },
       "description": "(Data not available in Wargaming Tankopedia)",
       "images": {
-        "normal": "",
-        "preview": ""
+        "normal": "/images/tanks/WZ-132A.webp",
+        "preview": "/images/tanks/WZ-132A.webp"
       },
       "creditCoeff": null
     },
@@ -7001,8 +7001,8 @@
       },
       "description": "(Data not available in Wargaming Tankopedia)",
       "images": {
-        "normal": "",
-        "preview": ""
+        "normal": "/images/tanks/BZ-58-2.webp",
+        "preview": "/images/tanks/BZ-58-2.webp"
       },
       "creditCoeff": null
     },
@@ -13391,8 +13391,8 @@
       },
       "description": "(Data not available in Wargaming Tankopedia)",
       "images": {
-        "normal": "",
-        "preview": ""
+        "normal": "/images/tanks/Tiger-Mause.webp",
+        "preview": "/images/tanks/Tiger-Mause.webp"
       },
       "creditCoeff": null
     },

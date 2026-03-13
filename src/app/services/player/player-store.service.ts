@@ -30,6 +30,7 @@ export class PlayerStoreService {
 
     this.loadingSignal.set(true);
     this.errorSignal.set(null);
+    this.accountIdSignal.set(null);
     this.playerDataSignal.set(null);
 
     try {
@@ -51,6 +52,7 @@ export class PlayerStoreService {
       this.accountIdSignal.set(accountId);
       await this.getPlayerDataById(accountId);
     } catch (error: any) {
+      this.accountIdSignal.set(null);
       this.errorSignal.set(error.message || 'Ошибка ответа от сервера');
       console.log('Ошибка ответа от сервера');
     } finally {

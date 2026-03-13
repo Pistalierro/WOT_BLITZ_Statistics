@@ -197,6 +197,11 @@
     margin-bottom: 50px;
   }
 
+  .no-characteristics {
+    margin-top: $gap-sm;
+    color: $color-gray-medium;
+  }
+
   .stats {
     &-tables {
       width: 100%;
@@ -241,6 +246,13 @@
     width: 100%;
   }
 
+  .mat-mdc-cell.mat-column-value {
+    font-weight: bold;
+    justify-content: end;
+    text-align: right;
+    white-space: nowrap;
+  }
+
 
   @include sm-min {
     .mat-mdc-cell.mat-column-name {
@@ -248,9 +260,7 @@
     }
 
     .mat-mdc-cell.mat-column-value {
-      font-weight: bold;
       flex: 0 0 30%;
-      justify-content: end;
     }
   }
 
@@ -260,12 +270,8 @@
     }
 
     .mat-mdc-cell.mat-column-value {
-      font-weight: bold;
       flex: 0 0 40%;
-      justify-content: end;
     }
   }
 
 }
-
-

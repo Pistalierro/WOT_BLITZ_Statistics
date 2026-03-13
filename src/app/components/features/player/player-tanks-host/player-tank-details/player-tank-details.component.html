@@ -323,4 +323,8 @@
     </article>
 
   </section>
+
+  <p *ngIf="!tanksService.tankFullInfo()" class="no-characteristics">
+    Характеристики танка временно недоступны в WG API. Доступна только ваша статистика по танку.
+  </p>
 </div>

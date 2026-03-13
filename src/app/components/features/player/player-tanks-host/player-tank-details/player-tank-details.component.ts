@@ -28,7 +28,7 @@ import {calculateAverageStats, calculateGeneralStats} from '../../../../../mock/
 })
 export class PlayerTankDetailsComponent implements OnInit {
   statsPercent: Record<string, number> = {};
-  tank!: TankProfile;
+  tank: TankProfile | null = null;
   tanksService = inject(TanksService);
   selectedTank = this.tanksService.selectedTankData;
   tanksDataService = inject(TanksDataService);
@@ -60,14 +60,19 @@ export class PlayerTankDetailsComponent implements OnInit {
     });
 
     this.tanksDataService.loadMaxValues().subscribe(() => {
+      if (!this.tank) {
+        return;
+      }
+      const tank = this.tank;
+
       setTimeout(() => {
         this.statsPercent = {
-          hp: this.tanksDataService.getStatPercentage('hp', this.tank.hp),
-          damage: this.tanksDataService.getStatPercentage('damage', this.tank.shells[0].damage || 0),
-          fire_rate: this.tanksDataService.getStatPercentage('fire_rate', this.tank.gun.fire_rate),
-          penetration: this.tanksDataService.getStatPercentage('penetration', this.tank.shells[0].penetration || 0),
-          speed: this.tanksDataService.getStatPercentage('speed', this.tank.speed_forward),
-          traverse: this.tanksDataService.getStatPercentage('traverse', this.tank.suspension.traverse_speed),
+          hp: this.tanksDataService.getStatPercentage('hp', tank.hp),
+          damage: this.tanksDataService.getStatPercentage('damage', tank.shells[0].damage || 0),
+          fire_rate: this.tanksDataService.getStatPercentage('fire_rate', tank.gun.fire_rate),
+          penetration: this.tanksDataService.getStatPercentage('penetration', tank.shells[0].penetration || 0),
+          speed: this.tanksDataService.getStatPercentage('speed', tank.speed_forward),
+          traverse: this.tanksDataService.getStatPercentage('traverse', tank.suspension.traverse_speed),
         };
       }, 100);
     });
