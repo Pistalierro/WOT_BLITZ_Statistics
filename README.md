@@ -1,27 +1,94 @@
-# BlitzStatistics
+# Blitz Statistics
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 18.2.12.
+Pet-project по статистике WoT Blitz (Angular 18 + Firebase/Firestore + Cloud Functions).
 
-## Development server
+## Быстрый старт
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+1. Установить зависимости:
+   `npm install`
+2. Запустить локально:
+   `npm run start`
+3. Сборка:
+   `npm run build`
 
-## Code scaffolding
+## Ручное обновление танков
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+Источник свежего списка танков:
+- `https://www.blitzstars.com/bs-tankopedia.json`
 
-## Build
+Рабочие файлы:
+- основной: `public/assets/tankList.json`
+- вход для свежего json: `public/assets/lastTankList.json`
+- бэкап: `public/assets/tankList.backup.json`
+- результат merge: `public/assets/tankList.merged.json`
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+Скрипт:
+- `scripts/merge-tank-lists.mjs`
 
-## Running unit tests
+### Порядок обновления
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+1. Сохранить текущий `tankList.json` в бэкап:
+   `cp public/assets/tankList.json public/assets/tankList.backup.json`
+2. Положить свежий json из BlitzStars в:
+   `public/assets/lastTankList.json`
+3. Запустить merge:
+   `node scripts/merge-tank-lists.mjs`
+4. Проверить `public/assets/tankList.merged.json`.
+5. Если всё корректно, заменить основной файл:
+   `cp public/assets/tankList.merged.json public/assets/tankList.json`
+6. Добавить локальные картинки в:
+   `public/images/tanks`
+   и при необходимости поправить пути в `tankList.json`.
+7. Проверить локально:
+   `npm run start`
 
-## Running end-to-end tests
+### Важно по кэшу
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+В `TanksDataService.hasTankListChanged()` уже учитываются изменения:
+- `name`
+- `nation`
+- `tier`
+- `type`
+- `images.normal`
+- `images.preview`
 
-## Further help
+Это значит, что при смене пути картинки у существующего танка `jsonTanks` должен обновиться автоматически без ручной чистки IndexedDB/Firestore.
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## Ручное обновление кланов
+
+Обновление кланов тяжёлое и делается вручную (обычно раз в пару месяцев).
+
+Ключевая цепочка:
+1. `ClanService.getAllClansData()` -> сохраняет `allClansData` и `largeClansIds`
+2. `ClanService.getTopClansIds()` -> считает топ ID
+3. `ClanService.getTopClansDetails()` -> загружает и сохраняет детали топа
+
+### Как запускать через UI
+
+Временно раскомментировать кнопки в:
+- `src/app/components/features/clans/clan-list/clan-list.component.html`
+
+Кнопки:
+- `getAllClansData`
+- `getTopClansIds`
+
+После этого:
+1. Открыть страницу `/clans`.
+2. Нажать `getAllClansData`, дождаться завершения.
+3. Нажать `getTopClansIds`, дождаться завершения.
+4. Обновить страницу/переоткрыть `/clans`, чтобы подтянулось `getTopClansDetails()`.
+
+После обновления вернуть кнопки обратно в комментарий.
+
+### Важно
+
+- Не менять `delay`/`batchSize` в клановых сервисах без необходимости.
+- При частичных сбоях повторить шаги в том же порядке.
+
+## Cloud Functions (ожидаемые данные для WN8)
+
+Функции в `functions/src/index.ts` обновляют `jsonData/latest` (expected values).
+
+Команды:
+- сборка функций: `npm --prefix functions run build`
+- деплой функций: `npm --prefix functions run deploy`
