@@ -13457,8 +13457,8 @@
       },
       "description": "(Data not available in Wargaming Tankopedia)",
       "images": {
-        "normal": "",
-        "preview": ""
+        "normal": "/images/tanks/ATAC.webp",
+        "preview": "/images/tanks/ATAC.webp"
       },
       "creditCoeff": null
     },
