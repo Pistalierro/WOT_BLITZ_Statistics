@@ -24,6 +24,9 @@ export class ClanService {
   clanDetails = signal<ExtendedClanDetails | null>(null);
   clanPlayersList = signal<PlayerData[] | null>(null);
   private limit = 100;
+  private readonly minClanMembers = 20;
+  private readonly topClansLimit = 100;
+  private readonly topClansCandidateLimit = 200;
   private clanUtilsService = inject(ClanUtilsService);
   private indexedDbService = inject(IndexedDbService);
   private clanDataService = inject(ClanDataService);
@@ -47,7 +50,7 @@ export class ClanService {
       }
 
       const largeClans = allClans
-        .filter(clan => clan.members_count >= 20)
+        .filter(clan => clan.members_count >= this.minClanMembers)
         .map(clan => clan.clan_id);
 
       console.log(`✅ Всего загружено кланов: ${allClans.length}`);
@@ -74,7 +77,7 @@ export class ClanService {
   async getTopClansIds(): Promise<void> {
     this.topClansIds = [];
 
-    if (!this.largeClansIds) {
+    if (!this.largeClansIds.length) {
       const largeClansIdsRow = await this.syncService.getDataFromAllStorages<number[]>('clans', 'largeClansIds');
       this.largeClansIds = (largeClansIdsRow) ? largeClansIdsRow : [];
     }
@@ -114,6 +117,7 @@ export class ClanService {
       const validClans = allClans.filter(clan =>
         clan &&
         typeof clan.clan_id === 'number' && clan.clan_id > 0 &&
+        (clan.members_count ?? 0) >= this.minClanMembers &&
         (clan.zeroBattlesCount ?? 0) <= 5 &&
         typeof clan.avgDamage === 'number' && clan.avgDamage > 0 &&
         typeof clan.winRate === 'number' && clan.winRate > 0
@@ -137,10 +141,10 @@ export class ClanService {
 
       const top100ByWinRate = top100ByDamage
         .sort((a, b) => (b.winRate ?? 0) - (a.winRate ?? 0))
-        .slice(0, 100);
+        .slice(0, this.topClansCandidateLimit);
 
       this.topClansIds = top100ByWinRate.map(clan => clan.clan_id);
-      console.log('📌 Топ-50 кланов:', this.topClansIds);
+      console.log(`📌 Топ-${this.topClansCandidateLimit} кандидатов в топ кланов:`, this.topClansIds);
       await this.syncService.saveDataToAllStorages('clans', 'topClansIds', this.topClansIds);
     } catch (err: any) {
       console.error('❌ Ошибка в getTopClansIds:', err.message);
@@ -163,34 +167,7 @@ export class ClanService {
       const topClans = await this.syncService.getDataFromAllStorages<ExtendedClanDetails[]>(
         'clans',
         'topClansDetails',
-        async () => {
-          const arrFromApi = await this.clanDataService.fetchTopClansDetails(this.topClansIds)
-            .then(data => Array.isArray(data) ? data : []);
-          if (!arrFromApi.length) {
-            console.warn('⚠ Не удалось получить детали топ-кланов (API вернул пусто).');
-            return [];
-          }
-
-          const batchSize = 20;
-          const batches = [];
-          for (let i = 0; i < arrFromApi.length; i += batchSize) {
-            const batch = arrFromApi.slice(i, i + batchSize);
-            batches.push(
-              Promise.allSettled(
-                batch.map(async (clan) => {
-                  const stats = await this.clanUtilsService.getClansStats(clan.members_ids);
-                  clan.winRate = stats.winRate;
-                  clan.avgDamage = stats.avgDamage;
-                })
-              )
-            );
-            await new Promise(resolve => setTimeout(resolve, 100)); // Небольшая задержка для API
-          }
-          await Promise.all(batches);
-
-          arrFromApi.sort((a, b) => (b.winRate ?? 0) - (a.winRate ?? 0));
-          return arrFromApi;
-        },
+        () => this.buildTopClansDetailsFromApi(),
         true,
         6
       );
@@ -198,7 +175,18 @@ export class ClanService {
       if (!topClans || !topClans.length) {
         console.warn('⚠ Данные по топ-кланам не найдены или API вернул пусто.');
       } else {
-        this.topClansDetails.set(topClans);
+        let preparedTopClans = this.prepareTopClansDetails(topClans);
+        const expectedTopClansCount = Math.min(this.topClansIds.length, this.topClansLimit);
+
+        if (preparedTopClans.length < expectedTopClansCount) {
+          console.warn(
+            `⚠ В кеше topClansDetails только ${preparedTopClans.length}/${expectedTopClansCount}. Обновляем из API...`
+          );
+          preparedTopClans = await this.buildTopClansDetailsFromApi();
+          await this.syncService.saveDataToAllStorages('clans', 'topClansDetails', preparedTopClans);
+        }
+
+        this.topClansDetails.set(preparedTopClans);
         console.log('✅ topClansDetails получены и обновлены.');
       }
 
@@ -287,9 +275,12 @@ export class ClanService {
       this.allClansData = Array.isArray(allClansDataRaw) ? allClansDataRaw : [];
       this.largeClansIds = Array.isArray(largeClansIdsRaw) ? largeClansIdsRaw : [];
       this.topClansIds = Array.isArray(topClansIds) ? topClansIds : [];
-      this.topClansDetails.set(topClansDetails); // Устанавливаем данные в сигнал
+      const preparedTopClansDetails = this.prepareTopClansDetails(topClansDetails);
+      this.topClansDetails.set(
+        preparedTopClansDetails.length >= this.topClansLimit ? preparedTopClansDetails : null
+      );
 
-      if (topClansDetails.length > 0) {
+      if (preparedTopClansDetails.length > 0) {
         console.log('✅ Данные topClansDetails загружены из хранилища');
       } else {
         console.warn('⚠ В хранилищах нет `topClansDetails`');
@@ -297,5 +288,40 @@ export class ClanService {
     } catch (error: any) {
       console.error('❌ Ошибка при инициализации данных:', error.message);
     }
+  }
+
+  private prepareTopClansDetails(clans: ExtendedClanDetails[]): ExtendedClanDetails[] {
+    return clans
+      .filter(clan => (clan.members_count ?? 0) >= this.minClanMembers)
+      .sort((a, b) => (b.winRate ?? 0) - (a.winRate ?? 0))
+      .slice(0, this.topClansLimit);
+  }
+
+  private async buildTopClansDetailsFromApi(): Promise<ExtendedClanDetails[]> {
+    const arrFromApi = await this.clanDataService.fetchTopClansDetails(this.topClansIds)
+      .then(data => Array.isArray(data) ? data : []);
+    if (!arrFromApi.length) {
+      console.warn('⚠ Не удалось получить детали топ-кланов (API вернул пусто).');
+      return [];
+    }
+
+    const batchSize = 20;
+    const batches = [];
+    for (let i = 0; i < arrFromApi.length; i += batchSize) {
+      const batch = arrFromApi.slice(i, i + batchSize);
+      batches.push(
+        Promise.allSettled(
+          batch.map(async (clan) => {
+            const stats = await this.clanUtilsService.getClansStats(clan.members_ids);
+            clan.winRate = stats.winRate;
+            clan.avgDamage = stats.avgDamage;
+          })
+        )
+      );
+      await new Promise(resolve => setTimeout(resolve, 100)); // Небольшая задержка для API
+    }
+    await Promise.all(batches);
+
+    return this.prepareTopClansDetails(arrFromApi);
   }
 }
