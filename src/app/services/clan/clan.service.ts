@@ -139,13 +139,18 @@ export class ClanService {
         return;
       }
 
-      const top100ByWinRate = top100ByDamage
+      const topClansCandidates = top100ByDamage
         .sort((a, b) => (b.winRate ?? 0) - (a.winRate ?? 0))
         .slice(0, this.topClansCandidateLimit);
 
-      this.topClansIds = top100ByWinRate.map(clan => clan.clan_id);
+      const preparedTopClansDetails = this.prepareTopClansDetails(topClansCandidates);
+      this.topClansIds = topClansCandidates.map(clan => clan.clan_id);
+      this.topClansDetails.set(preparedTopClansDetails);
       console.log(`📌 Топ-${this.topClansCandidateLimit} кандидатов в топ кланов:`, this.topClansIds);
-      await this.syncService.saveDataToAllStorages('clans', 'topClansIds', this.topClansIds);
+      await Promise.all([
+        this.syncService.saveDataToAllStorages('clans', 'topClansIds', this.topClansIds),
+        this.syncService.saveDataToAllStorages('clans', 'topClansDetails', preparedTopClansDetails)
+      ]);
     } catch (err: any) {
       console.error('❌ Ошибка в getTopClansIds:', err.message);
       this.error.set(err.message);
@@ -175,18 +180,7 @@ export class ClanService {
       if (!topClans || !topClans.length) {
         console.warn('⚠ Данные по топ-кланам не найдены или API вернул пусто.');
       } else {
-        let preparedTopClans = this.prepareTopClansDetails(topClans);
-        const expectedTopClansCount = Math.min(this.topClansIds.length, this.topClansLimit);
-
-        if (preparedTopClans.length < expectedTopClansCount) {
-          console.warn(
-            `⚠ В кеше topClansDetails только ${preparedTopClans.length}/${expectedTopClansCount}. Обновляем из API...`
-          );
-          preparedTopClans = await this.buildTopClansDetailsFromApi();
-          await this.syncService.saveDataToAllStorages('clans', 'topClansDetails', preparedTopClans);
-        }
-
-        this.topClansDetails.set(preparedTopClans);
+        this.topClansDetails.set(this.prepareTopClansDetails(topClans));
         console.log('✅ topClansDetails получены и обновлены.');
       }
 
@@ -276,9 +270,7 @@ export class ClanService {
       this.largeClansIds = Array.isArray(largeClansIdsRaw) ? largeClansIdsRaw : [];
       this.topClansIds = Array.isArray(topClansIds) ? topClansIds : [];
       const preparedTopClansDetails = this.prepareTopClansDetails(topClansDetails);
-      this.topClansDetails.set(
-        preparedTopClansDetails.length >= this.topClansLimit ? preparedTopClansDetails : null
-      );
+      this.topClansDetails.set(preparedTopClansDetails.length ? preparedTopClansDetails : null);
 
       if (preparedTopClansDetails.length > 0) {
         console.log('✅ Данные topClansDetails загружены из хранилища');
