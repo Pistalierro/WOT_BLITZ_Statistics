@@ -54,8 +54,10 @@
         gap: $gap-sm;
       }
 
-      &:hover {
-        transform: scale(1.05);
+      @media (hover: hover) and (pointer: fine) {
+        &:hover {
+          transform: scale(1.05);
+        }
       }
     }
 
@@ -154,8 +156,10 @@
   background-color: transparent;
   transition: transform 0.2s ease-in-out, box-shadow 0.3s ease-in-out;
 
-  &:hover {
-    transform: scale(1.05);
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      transform: scale(1.05);
+    }
   }
 
   &.flipped {
@@ -362,6 +366,3 @@
     flex-direction: column;
   }
 }
-
-
-
