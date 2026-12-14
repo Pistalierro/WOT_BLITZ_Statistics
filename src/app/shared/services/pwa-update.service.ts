@@ -2,7 +2,7 @@ import {inject, Injectable} from '@angular/core';
 import {MatSnackBar} from '@angular/material/snack-bar';
 import {SwUpdate, VersionReadyEvent} from '@angular/service-worker';
 import {TranslateService} from '@ngx-translate/core';
-import {filter, switchMap} from 'rxjs';
+import {filter, fromEvent, switchMap} from 'rxjs';
 
 @Injectable({providedIn: 'root'})
 export class PwaUpdateService {
@@ -16,5 +16,18 @@ export class PwaUpdateService {
       switchMap(() => this.translate.get(['PWA.UPDATE_AVAILABLE', 'PWA.RELOAD'])),
       switchMap(texts => this.snackBar.open(texts['PWA.UPDATE_AVAILABLE'], texts['PWA.RELOAD']).onAction())
     ).subscribe(() => document.location.reload());
+
+    this.checkOnReturn();
+  }
+
+  private checkOnReturn(): void {
+    if (!this.swUpdate.isEnabled) return;
+
+    fromEvent(document, 'visibilitychange').pipe(
+      filter(() => document.visibilityState === 'visible')
+    ).subscribe(() => {
+      this.swUpdate.checkForUpdate()
+        .catch(err => console.warn('Не удалось проверить обновление:', err));
+    });
   }
 }
