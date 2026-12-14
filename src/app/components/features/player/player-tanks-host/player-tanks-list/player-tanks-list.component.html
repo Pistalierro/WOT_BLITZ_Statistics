@@ -7,7 +7,7 @@
 </div>
 
 <div *ngIf="authService.errorSignal()" class="overlay">
-  <p class="error">{{ authService.errorSignal() }}</p>
+  <p class="error">{{ authService.errorSignal()! | translate }}</p>
 </div>
 
 <div *ngIf="authService.userSignal()">

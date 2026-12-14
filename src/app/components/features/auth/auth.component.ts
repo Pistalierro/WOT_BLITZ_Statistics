@@ -22,12 +22,14 @@ export class AuthComponent implements OnInit {
   buttonState: 'default' | 'success' = 'default';
   protected readonly sessionStorage = sessionStorage;
   private fb = inject(FormBuilder);
-  private authService = inject(AuthService);
+  protected authService = inject(AuthService);
   private router = inject(Router);
   private dialogRef = inject(MatDialogRef<AuthComponent>);
 
   ngOnInit(): void {
     this.initializeForm();
+    this.authService.errorSignal.set(null);
+    this.authForm.valueChanges.subscribe(() => this.authService.errorSignal.set(null));
   }
 
   toggleMode(event?: Event): void {
@@ -36,6 +38,7 @@ export class AuthComponent implements OnInit {
       event.stopPropagation();
     }
     this.isLoginMode = !this.isLoginMode;
+    this.authService.errorSignal.set(null);
 
     if (this.isLoginMode) {
       this.authForm.removeControl('confirmPassword');

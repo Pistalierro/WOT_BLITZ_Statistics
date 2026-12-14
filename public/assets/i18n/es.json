@@ -244,7 +244,17 @@
     "CREATE_ACCOUNT": "Crear una cuenta",
     "ALREADY_HAVE_ACCOUNT": "¿Ya tienes una cuenta? Iniciar sesión",
     "LOGIN_ACTION": "Iniciar sesión",
-    "REGISTER_ACTION": "Registrarse"
+    "REGISTER_ACTION": "Registrarse",
+    "ERRORS": {
+      "INVALID_CREDENTIAL": "Email o contraseña incorrectos",
+      "INVALID_EMAIL": "Formato de email no válido",
+      "USER_DISABLED": "Esta cuenta está desactivada",
+      "TOO_MANY_REQUESTS": "Demasiados intentos. Inténtalo más tarde",
+      "EMAIL_IN_USE": "Este email ya está registrado",
+      "WEAK_PASSWORD": "La contraseña debe tener al menos 6 caracteres",
+      "NETWORK": "No se puede conectar con el servidor. Comprueba tu conexión",
+      "UNKNOWN": "Algo salió mal. Inténtalo de nuevo"
+    }
   },
   "CLANS": {
     "SEARCH_TITLE": "Buscar todos los clanes",
@@ -292,5 +302,9 @@
     "LAST_PAGE": "Última página",
     "RANGE_LABEL": "{{ start }} – {{ end }} de {{ length }}",
     "RANGE_LABEL_EMPTY": "0 de {{ length }}"
+  },
+  "PWA": {
+    "UPDATE_AVAILABLE": "Hay una nueva versión disponible",
+    "RELOAD": "Actualizar"
   }
 }

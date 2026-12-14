@@ -54,7 +54,7 @@ export class AuthService {
     } catch (error: any) {
       const errorMessage = this.getErrorMessage(error.code);
       this.errorSignal.set(errorMessage);
-      console.log('Ошибка входа', errorMessage);
+      console.log('Ошибка входа', error.code);
       throw error;
     }
   }
@@ -69,8 +69,10 @@ export class AuthService {
       const userDocRef = doc(this.firestore, `users/${uid}`);
       await setDoc(userDocRef, {email, nickname, uid});
 
+      this.errorSignal.set(null);
       console.log('Пользователь успешно зарегистрирован и добавлен в Firestore:', {email, nickname, uid});
-    } catch (error) {
+    } catch (error: any) {
+      this.errorSignal.set(this.getErrorMessage(error.code));
       console.error('Ошибка при регистрации:', error);
       throw error; // Пробрасываем ошибку для обработки в компоненте
     }
@@ -88,13 +90,17 @@ export class AuthService {
   }
 
   getErrorMessage(errorCode: string): string {
-    const errorMessages: Record<string, string> = {
-      'auth/user-not-found': 'Пользователь не найден.',
-      'auth/wrong-password': 'Неверный пароль.',
-      'auth/invalid-email': 'Некорректный формат email.',
-      'auth/user-disabled': 'Учетная запись отключена.',
-      'auth/too-many-requests': 'Слишком много попыток. Попробуйте позже.',
+    const errorKeys: Record<string, string> = {
+      'auth/invalid-credential': 'INVALID_CREDENTIAL',
+      'auth/user-not-found': 'INVALID_CREDENTIAL',
+      'auth/wrong-password': 'INVALID_CREDENTIAL',
+      'auth/invalid-email': 'INVALID_EMAIL',
+      'auth/user-disabled': 'USER_DISABLED',
+      'auth/too-many-requests': 'TOO_MANY_REQUESTS',
+      'auth/email-already-in-use': 'EMAIL_IN_USE',
+      'auth/weak-password': 'WEAK_PASSWORD',
+      'auth/network-request-failed': 'NETWORK',
     };
-    return errorMessages[errorCode] || 'Произошла неизвестная ошибка. Попробуйте снова.';
+    return `AUTH.ERRORS.${errorKeys[errorCode] || 'UNKNOWN'}`;
   }
 }
