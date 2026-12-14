@@ -303,5 +303,9 @@
     "LAST_PAGE": "Последняя страница",
     "RANGE_LABEL": "{{ start }} – {{ end }} из {{ length }}",
     "RANGE_LABEL_EMPTY": "0 из {{ length }}"
+  },
+  "PWA": {
+    "UPDATE_AVAILABLE": "Доступна новая версия",
+    "RELOAD": "Обновить"
   }
 }

@@ -301,5 +301,9 @@
     "LAST_PAGE": "Остання сторінка",
     "RANGE_LABEL": "{{ start }} – {{ end }} з {{ length }}",
     "RANGE_LABEL_EMPTY": "0 з {{ length }}"
+  },
+  "PWA": {
+    "UPDATE_AVAILABLE": "Доступна нова версія",
+    "RELOAD": "Оновити"
   }
 }

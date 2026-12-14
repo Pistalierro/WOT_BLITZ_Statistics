@@ -160,3 +160,8 @@
 }
 
 
+
+// кнопка в уведомлениях (snackbar) — в акцентном цвете
+.mat-mdc-snack-bar-container {
+  --mat-snack-bar-button-color: #{$color-accent};
+}

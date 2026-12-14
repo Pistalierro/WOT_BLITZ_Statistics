@@ -1,6 +1,7 @@
 import {Component, inject, OnInit} from '@angular/core';
 import {HeaderComponent} from './components/layouts/header/header.component';
 import {VisitTrackerService} from './shared/services/visit-tracker.service';
+import {PwaUpdateService} from './shared/services/pwa-update.service';
 
 @Component({
   selector: 'app-root',
@@ -12,8 +13,10 @@ import {VisitTrackerService} from './shared/services/visit-tracker.service';
 export class AppComponent implements OnInit {
 
   private visitTracker = inject(VisitTrackerService);
+  private pwaUpdate = inject(PwaUpdateService);
 
   ngOnInit() {
+    this.pwaUpdate.init();
     void this.visitTracker.logVisit();
   }
 

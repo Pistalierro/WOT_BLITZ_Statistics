@@ -303,5 +303,9 @@
     "LAST_PAGE": "Last page",
     "RANGE_LABEL": "{{ start }} – {{ end }} of {{ length }}",
     "RANGE_LABEL_EMPTY": "0 of {{ length }}"
+  },
+  "PWA": {
+    "UPDATE_AVAILABLE": "A new version is available",
+    "RELOAD": "Reload"
   }
 }

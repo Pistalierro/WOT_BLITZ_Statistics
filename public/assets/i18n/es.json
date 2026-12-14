@@ -292,5 +292,9 @@
     "LAST_PAGE": "Última página",
     "RANGE_LABEL": "{{ start }} – {{ end }} de {{ length }}",
     "RANGE_LABEL_EMPTY": "0 de {{ length }}"
+  },
+  "PWA": {
+    "UPDATE_AVAILABLE": "Hay una nueva versión disponible",
+    "RELOAD": "Actualizar"
   }
 }
