@@ -244,7 +244,17 @@
     "CREATE_ACCOUNT": "Создать аккаунт",
     "ALREADY_HAVE_ACCOUNT": "Уже есть аккаунт? Войти",
     "LOGIN_ACTION": "Войти",
-    "REGISTER_ACTION": "Зарегистрироваться"
+    "REGISTER_ACTION": "Зарегистрироваться",
+    "ERRORS": {
+      "INVALID_CREDENTIAL": "Неверный email или пароль",
+      "INVALID_EMAIL": "Некорректный формат email",
+      "USER_DISABLED": "Учётная запись отключена",
+      "TOO_MANY_REQUESTS": "Слишком много попыток. Попробуйте позже",
+      "EMAIL_IN_USE": "Этот email уже зарегистрирован",
+      "WEAK_PASSWORD": "Пароль должен быть не короче 6 символов",
+      "NETWORK": "Нет соединения с сервером. Проверьте интернет",
+      "UNKNOWN": "Произошла ошибка. Попробуйте снова"
+    }
   },
   "CLANS": {
     "SEARCH_TITLE": "Поиск по всем кланам",

@@ -242,7 +242,17 @@
     "CREATE_ACCOUNT": "Створити акаунт",
     "ALREADY_HAVE_ACCOUNT": "Вже є акаунт? Увійти",
     "LOGIN_ACTION": "Увійти",
-    "REGISTER_ACTION": "Зареєструватися"
+    "REGISTER_ACTION": "Зареєструватися",
+    "ERRORS": {
+      "INVALID_CREDENTIAL": "Невірний email або пароль",
+      "INVALID_EMAIL": "Некоректний формат email",
+      "USER_DISABLED": "Обліковий запис вимкнено",
+      "TOO_MANY_REQUESTS": "Забагато спроб. Спробуйте пізніше",
+      "EMAIL_IN_USE": "Цей email уже зареєстрований",
+      "WEAK_PASSWORD": "Пароль має містити щонайменше 6 символів",
+      "NETWORK": "Немає зʼєднання із сервером. Перевірте інтернет",
+      "UNKNOWN": "Сталася помилка. Спробуйте ще раз"
+    }
   },
   "CLANS": {
     "SEARCH_TITLE": "Пошук по всім кланам",

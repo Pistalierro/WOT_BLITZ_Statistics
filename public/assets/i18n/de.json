@@ -242,7 +242,17 @@
     "CREATE_ACCOUNT": "Konto erstellen",
     "ALREADY_HAVE_ACCOUNT": "Bereits ein Konto? Anmelden",
     "LOGIN_ACTION": "Anmelden",
-    "REGISTER_ACTION": "Registrieren"
+    "REGISTER_ACTION": "Registrieren",
+    "ERRORS": {
+      "INVALID_CREDENTIAL": "E-Mail oder Passwort ist falsch",
+      "INVALID_EMAIL": "Ungültiges E-Mail-Format",
+      "USER_DISABLED": "Dieses Konto ist deaktiviert",
+      "TOO_MANY_REQUESTS": "Zu viele Versuche. Bitte später erneut versuchen",
+      "EMAIL_IN_USE": "Diese E-Mail ist bereits registriert",
+      "WEAK_PASSWORD": "Das Passwort muss mindestens 6 Zeichen lang sein",
+      "NETWORK": "Keine Verbindung zum Server. Prüfe deine Internetverbindung",
+      "UNKNOWN": "Etwas ist schiefgelaufen. Bitte erneut versuchen"
+    }
   },
   "CLANS": {
     "SEARCH_TITLE": "Alle Clans durchsuchen",

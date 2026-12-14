@@ -244,7 +244,17 @@
     "CREATE_ACCOUNT": "Create an account",
     "ALREADY_HAVE_ACCOUNT": "Already have an account? Login",
     "LOGIN_ACTION": "Login",
-    "REGISTER_ACTION": "Sign Up"
+    "REGISTER_ACTION": "Sign Up",
+    "ERRORS": {
+      "INVALID_CREDENTIAL": "Incorrect email or password",
+      "INVALID_EMAIL": "Invalid email format",
+      "USER_DISABLED": "This account is disabled",
+      "TOO_MANY_REQUESTS": "Too many attempts. Try again later",
+      "EMAIL_IN_USE": "This email is already registered",
+      "WEAK_PASSWORD": "Password must be at least 6 characters",
+      "NETWORK": "Cannot reach the server. Check your connection",
+      "UNKNOWN": "Something went wrong. Please try again"
+    }
   },
   "CLANS": {
     "SEARCH_TITLE": "Search all clans",
