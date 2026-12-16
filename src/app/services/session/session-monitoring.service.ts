@@ -46,6 +46,7 @@ export class SessionMonitoringService {
       }
     }, (error) => {
       console.log('Ошибка при подписке на изменения сессии:', error);
+      this.sessionState.sessionActive.update(active => active ?? false);
     });
   }
 
@@ -60,8 +61,8 @@ export class SessionMonitoringService {
   async restoreSession(): Promise<void> {
     const savedSessionId = localStorage.getItem('activeSessionId');
     if (!savedSessionId) {
+      // Сессия могла быть запущена на другом устройстве: ответ даст monitorSession()
       console.log('Нет сохранённой активной сессии в localStorage');
-      this.sessionState.sessionActive.set(false);
       return;
     }
 

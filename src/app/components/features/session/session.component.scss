@@ -8,6 +8,11 @@
 }
 
 .session {
+  // место сохраняется, чтобы карточка не прыгала
+  &-unknown {
+    visibility: hidden;
+  }
+
   &-container {
     h3 {
       text-align: center;

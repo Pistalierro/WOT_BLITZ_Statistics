@@ -44,7 +44,7 @@ export class SessionUtilsService {
   }
 
   private canRefresh(): boolean {
-    return this.sessionState.sessionActive()
+    return this.sessionState.sessionActive() === true
       && !this.sessionState.loadingSignal()
       && !this.playerStore.loadingSignal()
       && !!this.sessionState.startStats()

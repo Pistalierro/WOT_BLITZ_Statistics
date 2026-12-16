@@ -196,7 +196,6 @@
     "ERROR": "Fehler",
     "START": "Start",
     "UPDATED_AT": "Aktualisiert um {{time}}",
-    "END_CONFIRM": "Sitzung beenden?",
     "END": "Stop",
     "STATS": {
       "START": "Startstatistik",

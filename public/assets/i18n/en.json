@@ -196,7 +196,6 @@
     "ERROR": "Error",
     "START": "Start",
     "UPDATED_AT": "Updated at {{time}}",
-    "END_CONFIRM": "End the session?",
     "END": "Stop",
     "STATS": {
       "START": "Starting Statistics",

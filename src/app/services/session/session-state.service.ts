@@ -9,7 +9,8 @@ import {Tank} from '../../models/tank/tanks-response.model';
 })
 export class SessionStateService {
   sessionId = signal<string | null>(null);
-  sessionActive = signal<boolean>(false);
+  sessionActive = signal<boolean | null>(null); // null: статус ещё не известен
+  starting = signal<boolean>(false);
   sessionError = signal<string | null>(null);
   startStats = signal<StatsInterface | null>(null);
   intermediateStats = signal<any>(null);

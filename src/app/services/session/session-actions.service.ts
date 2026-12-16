@@ -17,6 +17,9 @@ export class SessionActionsService {
   private playerStore = inject(PlayerStoreService);
 
   async startSession(): Promise<void> {
+    if (this.sessionState.starting()) return;
+    this.sessionState.starting.set(true);
+
     try {
       this.sessionState.sessionError.set(null);
       const user = this.sessionState.auth.currentUser;
@@ -55,6 +58,8 @@ export class SessionActionsService {
       console.log('Сессия запущена:', sessionData);
     } catch (error: any) {
       this.sessionUtils.handleError(error, 'Ошибка при запуске сессии');
+    } finally {
+      this.sessionState.starting.set(false);
     }
   }
 

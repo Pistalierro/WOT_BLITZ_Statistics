@@ -6,15 +6,15 @@
         <span class="material-symbols-outlined">stadia_controller</span>
         <h2>{{ 'SESSION.TITLE' | translate }}</h2>
       </div>
-      <div class="session-status">
-        <span *ngIf="sessionActive()" @fadeScale
+      <div class="session-status" [class.session-unknown]="sessionActive() === null">
+        <span *ngIf="sessionActive()"
               class="session-status__badge session-status__badge--active">{{ 'SESSION.ACTIVE' | translate }}</span>
-        <span *ngIf="!sessionActive()" @fadeScale
+        <span *ngIf="sessionActive() === false"
               class="session-status__badge session-status__badge--inactive">{{ 'SESSION.INACTIVE' | translate }}</span>
       </div>
 
       <!-- Управление -->
-      <div class="session-controls">
+      <div class="session-controls" [class.session-unknown]="sessionActive() === null">
         <button (click)="startSession()" *ngIf="!sessionActive()" mat-flat-button>
           <div class="actions-container">
             <span>{{ 'SESSION.START' | translate }}</span>
