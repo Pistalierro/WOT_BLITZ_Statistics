@@ -55,6 +55,8 @@
       width: 100%;
       background: $color-accent !important;
       color: $color-light !important;
+      height: 36px;
+      border-radius: $gap; // как у бейджа статуса
       text-transform: uppercase;
       transition: transform 0.2s ease-in-out;
       font-weight: bold;
@@ -82,7 +84,11 @@
     height: 36px; // высота кнопки, чтобы бейдж стоял с ней на одной линии
 
     &__badge {
-      padding: $gap-xs $gap-sm;
+      display: inline-flex;
+      align-items: center;
+      height: 100%; // одна высота с кнопкой
+      box-sizing: border-box;
+      padding: 0 $gap-sm;
       font-size: 0.875rem; // «Сессия неактивна» должна помещаться в половину экрана
       font-weight: bold;
       border-radius: $gap;
