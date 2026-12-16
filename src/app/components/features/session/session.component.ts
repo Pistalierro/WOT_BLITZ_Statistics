@@ -1,4 +1,8 @@
-import {ChangeDetectorRef, Component, effect, inject, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import {ChangeDetectorRef, Component, computed, effect, inject, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import {takeUntilDestroyed, toObservable} from '@angular/core/rxjs-interop';
+import {exhaustMap, filter, fromEvent, interval, merge, take} from 'rxjs';
+import {SessionUtilsService} from '../../../services/session/session-utils.service';
+import {PlayerStoreService} from '../../../services/player/player-store.service';
 import {DecimalPipe, JsonPipe, NgClass, NgForOf, NgIf, NgStyle} from '@angular/common';
 import {SessionStateService} from '../../../services/session/session-state.service';
 import {SessionMonitoringService} from '../../../services/session/session-monitoring.service';
@@ -13,6 +17,8 @@ import {sanitizeUrl} from '../../../shared/helpers/utils';
 import {TranslatePipe} from '@ngx-translate/core';
 import {UtilsService} from '../../../shared/utils.service';
 
+
+const REFRESH_INTERVAL_MS = 30_000;
 
 @Component({
   selector: 'app-session',
@@ -48,6 +54,8 @@ export class SessionComponent implements OnInit, OnDestroy {
   protected readonly sanitizeUrl = sanitizeUrl;
   private sessionMonitoring = inject(SessionMonitoringService);
   private cdr = inject(ChangeDetectorRef);
+  private sessionUtils = inject(SessionUtilsService);
+  private playerStore = inject(PlayerStoreService);
 
   constructor() {
     effect(() => {
@@ -57,6 +65,8 @@ export class SessionComponent implements OnInit, OnDestroy {
         this.isFlipped = new Array(sessionTanksList.length).fill(false);
       }
     });
+
+    this.startAutoRefresh();
   }
 
   get intermediateTanksDelta(): TankDeltaInterface[] {
@@ -83,6 +93,27 @@ export class SessionComponent implements OnInit, OnDestroy {
 
   async endSession(): Promise<void> {
     await this.sessionActions.endSession();
+  }
+
+  private startAutoRefresh(): void {
+    // После открытия страницы сессия и данные игрока загружаются не сразу
+    const ready = computed(() => this.sessionActive()
+      && !!this.sessionState.startStats()
+      && !!this.playerStore.nicknameSignal()
+      && !this.playerStore.loadingSignal());
+
+    const isVisible = () => document.visibilityState === 'visible';
+
+    merge(
+      // take(1): иначе неудачное обновление запускало бы само себя по кругу
+      toObservable(ready).pipe(filter(Boolean), take(1)),
+      fromEvent(document, 'visibilitychange').pipe(filter(isVisible)),
+      interval(REFRESH_INTERVAL_MS).pipe(filter(isVisible))
+    ).pipe(
+      // Пока идёт проверка, новые сигналы пропускаем
+      exhaustMap(() => this.sessionUtils.refreshIfNewBattles()),
+      takeUntilDestroyed()
+    ).subscribe();
   }
 
   toggleFlip(index: number): void {
