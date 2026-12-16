@@ -1,5 +1,9 @@
-import {ChangeDetectorRef, Component, effect, inject, OnDestroy, OnInit, ViewChild} from '@angular/core';
-import {DecimalPipe, JsonPipe, NgClass, NgForOf, NgIf, NgStyle} from '@angular/common';
+import {Component, computed, effect, inject, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import {takeUntilDestroyed, toObservable} from '@angular/core/rxjs-interop';
+import {exhaustMap, filter, fromEvent, interval, merge, take} from 'rxjs';
+import {SessionUtilsService} from '../../../services/session/session-utils.service';
+import {PlayerStoreService} from '../../../services/player/player-store.service';
+import {DatePipe, DecimalPipe, JsonPipe, NgClass, NgForOf, NgIf, NgStyle} from '@angular/common';
 import {SessionStateService} from '../../../services/session/session-state.service';
 import {SessionMonitoringService} from '../../../services/session/session-monitoring.service';
 import {SessionActionsService} from '../../../services/session/session-actions.service';
@@ -14,12 +18,15 @@ import {TranslatePipe} from '@ngx-translate/core';
 import {UtilsService} from '../../../shared/utils.service';
 
 
+const REFRESH_INTERVAL_MS = 30_000;
+
 @Component({
   selector: 'app-session',
   standalone: true,
   imports: [
     ...MATERIAL_MODULES,
     NgIf,
+    DatePipe,
     DecimalPipe,
     OdometerDirective,
     NgForOf,
@@ -40,23 +47,26 @@ export class SessionComponent implements OnInit, OnDestroy {
   tanksDelta: TankDeltaInterface[] = [];
 
   @ViewChild(MatSort) sort!: MatSort;
-  isFlipped: boolean[] = [];
+  /** По tank_id, чтобы обновление не переворачивало карточки обратно */
+  flippedTanks = new Set<number>();
   utilsService = inject(UtilsService);
   protected readonly tankTypes = tankTypes;
   protected readonly toRoman = toRoman;
   protected readonly getFlagUrl = getFlagUrl;
   protected readonly sanitizeUrl = sanitizeUrl;
   private sessionMonitoring = inject(SessionMonitoringService);
-  private cdr = inject(ChangeDetectorRef);
+  private sessionUtils = inject(SessionUtilsService);
+  private playerStore = inject(PlayerStoreService);
 
   constructor() {
     effect(() => {
       const sessionTanksList = this.sessionState.intermediateStats()?.tanksDelta;
       if (sessionTanksList) {
         this.tanksDelta = sessionTanksList;
-        this.isFlipped = new Array(sessionTanksList.length).fill(false);
       }
     });
+
+    this.startAutoRefresh();
   }
 
   get intermediateTanksDelta(): TankDeltaInterface[] {
@@ -76,16 +86,37 @@ export class SessionComponent implements OnInit, OnDestroy {
     await this.sessionActions.startSession();
   }
 
-  async updateSession(): Promise<void> {
-    await this.sessionActions.updateSession();
-    this.cdr.detectChanges();
-  }
-
   async endSession(): Promise<void> {
     await this.sessionActions.endSession();
   }
 
-  toggleFlip(index: number): void {
-    this.isFlipped[index] = !this.isFlipped[index];
+  private startAutoRefresh(): void {
+    // После открытия страницы сессия и данные игрока загружаются не сразу
+    const ready = computed(() => this.sessionActive()
+      && !!this.sessionState.startStats()
+      && !!this.playerStore.nicknameSignal()
+      && !this.playerStore.loadingSignal());
+
+    const isVisible = () => document.visibilityState === 'visible';
+
+    merge(
+      // take(1): иначе неудачное обновление запускало бы само себя по кругу
+      toObservable(ready).pipe(filter(Boolean), take(1)),
+      fromEvent(document, 'visibilitychange').pipe(filter(isVisible)),
+      interval(REFRESH_INTERVAL_MS).pipe(filter(isVisible))
+    ).pipe(
+      // Пока идёт проверка, новые сигналы пропускаем
+      exhaustMap(() => this.sessionUtils.refreshIfNewBattles()),
+      takeUntilDestroyed()
+    ).subscribe();
+  }
+
+  toggleFlip(tankId: number): void {
+    if (!this.flippedTanks.delete(tankId)) this.flippedTanks.add(tankId);
+  }
+
+  /** Та же карточка остаётся на месте, и одометр крутит от прежнего значения */
+  trackByTankId(_: number, tank: TankDeltaInterface): number {
+    return tank.tank_id;
   }
 }

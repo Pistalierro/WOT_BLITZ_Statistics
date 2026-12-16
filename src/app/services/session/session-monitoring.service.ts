@@ -30,6 +30,7 @@ export class SessionMonitoringService {
           this.sessionState.sessionActive.set(true);
           this.sessionState.startStats.set(sessionData.startStats || null);
           this.sessionState.intermediateStats.set(sessionData.updatedDelta || null);
+          this.sessionState.updatedAt.set(sessionData.updatedTimestamp ?? null);
           this.sessionState.startsTanksStats.set(sessionData.startTanksList || null);
         } else {
           console.log('Сессия завершена.');

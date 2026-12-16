@@ -16,8 +16,55 @@ export class SessionUtilsService {
   tanksService = inject(TanksService);
   private playerStore = inject(PlayerStoreService);
   private wn8Service = inject(WN8Service);
+  private ownAccount: { nickname: string, id: number } | null = null;
+  private queue: Promise<void> = Promise.resolve();
 
-  async processSessionUpdate(options: { isFinal: boolean }): Promise<void> {
+  /** Обновления идут строго по очереди, чтобы «Завершить» не пересеклось с автообновлением */
+  processSessionUpdate(options: { isFinal: boolean }): Promise<void> {
+    this.queue = this.queue.then(() => this.runUpdate(options));
+    return this.queue;
+  }
+
+  /** Тихая проверка: пересчитывает сессию, только если появились новые бои */
+  async refreshIfNewBattles(): Promise<void> {
+    if (!this.canRefresh()) return;
+
+    try {
+      const battles = await this.playerStore.getBattlesCount(await this.getOwnAccountId());
+      const startBattles = this.sessionState.startStats()!.battles;
+      const countedBattles = startBattles + (this.sessionState.intermediateStats()?.battles ?? 0);
+
+      // Пока шёл запрос, пользователь мог нажать «Завершить»
+      if (battles === null || battles === countedBattles || !this.canRefresh()) return;
+
+      await this.processSessionUpdate({isFinal: false});
+    } catch (error) {
+      console.warn('Не удалось проверить новые бои:', error);
+    }
+  }
+
+  private canRefresh(): boolean {
+    return this.sessionState.sessionActive()
+      && !this.sessionState.loadingSignal()
+      && !this.playerStore.loadingSignal()
+      && !!this.sessionState.startStats()
+      && !!this.playerStore.nicknameSignal();
+  }
+
+  /** Свой ID: в accountIdSignal может лежать другой игрок из поиска */
+  private async getOwnAccountId(): Promise<number> {
+    const nickname = this.playerStore.nicknameSignal();
+    if (!nickname) throw new Error('Нет никнейма');
+
+    if (this.ownAccount?.nickname !== nickname) {
+      const id = await this.playerStore.findAccountId(nickname);
+      if (!id) throw new Error('Account ID отсутствует');
+      this.ownAccount = {nickname, id};
+    }
+    return this.ownAccount.id;
+  }
+
+  private async runUpdate(options: { isFinal: boolean }): Promise<void> {
     const {isFinal} = options;
     this.sessionState.loadingSignal.set(true);
 
@@ -26,16 +73,16 @@ export class SessionUtilsService {
       const user = this.sessionState.auth.currentUser;
       if (!user) throw new Error('Пользователь не авторизован');
 
-      const nickname = this.playerStore.nicknameSignal();
-      if (!nickname) throw new Error('Нет никнейма');
-      await this.playerStore.getPlayerData(nickname);
-
-      const accountId = this.playerStore.accountIdSignal();
-      if (!accountId) throw new Error('Account ID отсутствует');
+      const accountId = await this.getOwnAccountId();
+      this.playerStore.accountIdSignal.set(accountId);
+      // Без getPlayerData: он сначала обнуляет данные игрока
+      await this.playerStore.getPlayerDataById(accountId);
+      const playerError = this.playerStore.errorSignal();
+      if (playerError) throw new Error(playerError);
       await this.tanksService.getTanksData(accountId);
 
       const playerData = this.playerStore.playerDataSignal();
-      if (!playerData) throw new Error('Нет данных об игроке.');
+      if (playerData?.account_id !== accountId) throw new Error('Нет данных об игроке.');
 
       const updatedStatsValue = playerData.statistics.all;
       const startStatsValue = this.sessionState.startStats();

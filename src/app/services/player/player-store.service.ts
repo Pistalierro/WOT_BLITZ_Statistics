@@ -60,6 +60,20 @@ export class PlayerStoreService {
     }
   }
 
+  /** Только ID по нику: не трогает сигналы, поэтому экран не мигает */
+  async findAccountId(nickname: string): Promise<number | null> {
+    const url = `${apiConfig.baseUrl}/account/list/?application_id=${apiConfig.applicationId}&search=${encodeURIComponent(nickname)}`;
+    const res = await firstValueFrom(this.http.get<PlayerSearchResponse>(url));
+    return res.data?.[0]?.account_id ?? null;
+  }
+
+  /** Лёгкий запрос: по числу боёв видно, есть ли что пересчитывать */
+  async getBattlesCount(accountId: number): Promise<number | null> {
+    const url = `${apiConfig.baseUrl}/account/info/?application_id=${apiConfig.applicationId}&account_id=${accountId}&fields=statistics.all.battles`;
+    const res = await firstValueFrom(this.http.get<PlayerInfoResponse>(url));
+    return res.data?.[accountId]?.statistics?.all?.battles ?? null;
+  }
+
   async getPlayerDataById(accountId: number): Promise<void> {
     if (!accountId) {
       console.log('ID игрока отсутствует');

@@ -195,7 +195,7 @@
     "LOADING": "Laden...",
     "ERROR": "Fehler",
     "START": "Sitzung starten",
-    "UPDATE": "Sitzung aktualisieren",
+    "UPDATED_AT": "Aktualisiert um {{time}}",
     "END": "Sitzung beenden",
     "STATS": {
       "START": "Startstatistik",

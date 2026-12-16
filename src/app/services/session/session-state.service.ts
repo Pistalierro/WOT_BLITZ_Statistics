@@ -13,6 +13,7 @@ export class SessionStateService {
   sessionError = signal<string | null>(null);
   startStats = signal<StatsInterface | null>(null);
   intermediateStats = signal<any>(null);
+  updatedAt = signal<number | null>(null); // Когда в сессии учтён последний бой
   sessionStats = signal<SessionDeltaInterface | null>(null);
   startsTanksStats = signal<Tank[] | null>(null); // Начальные данные по танкам
   loadingSignal = signal<boolean | null>(null);

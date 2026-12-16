@@ -14,6 +14,10 @@
       </div>
     </div>
 
+    <p *ngIf="sessionActive() && sessionState.updatedAt() as updatedAt" class="session-updated">
+      {{ 'SESSION.UPDATED_AT' | translate: {time: (updatedAt | date: 'HH:mm')} }}
+    </p>
+
     <div class="session-progress-bar">
       <mat-progress-bar *ngIf="sessionState.loadingSignal()" color="warn" mode="indeterminate"></mat-progress-bar>
     </div>
@@ -32,12 +36,6 @@
       </button>
 
       <ng-container *ngIf="sessionActive()">
-        <button (click)="updateSession()" mat-flat-button>
-          <div class="actions-container">
-            <span>{{ 'SESSION.UPDATE' | translate }}</span>
-            <span class="material-symbols-outlined">refresh</span>
-          </div>
-        </button>
         <button (click)="endSession()" mat-flat-button>
           <div class="actions-container">
             <span>{{ 'SESSION.END' | translate }}</span>
@@ -138,7 +136,7 @@
             : ('SESSION.TANKS_STATS.FINAL' | translate)
         }}:</h3>
       <div [@slideUp] class="card-grid">
-        <mat-card (click)="toggleFlip(i)" *ngFor="let tank of tanksDelta; let i = index" [ngClass]="{'flipped': isFlipped[i]}" class="card">
+        <mat-card (click)="toggleFlip(tank.tank_id)" *ngFor="let tank of tanksDelta; trackBy: trackByTankId" [ngClass]="{'flipped': flippedTanks.has(tank.tank_id)}" class="card">
 
           <!-- Передняя сторона карточки -->
           <div class="card-front">
