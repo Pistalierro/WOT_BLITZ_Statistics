@@ -58,10 +58,6 @@ export class SessionActionsService {
     }
   }
 
-  async updateSession(): Promise<void> {
-    await this.sessionUtils.processSessionUpdate({isFinal: false});
-  }
-
   async endSession(): Promise<void> {
     try {
       await this.sessionUtils.processSessionUpdate({isFinal: true});

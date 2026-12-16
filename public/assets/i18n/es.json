@@ -195,7 +195,7 @@
     "LOADING": "Cargando...",
     "ERROR": "Error",
     "START": "Iniciar sesión",
-    "UPDATE": "Actualizar sesión",
+    "UPDATED_AT": "Actualizado a las {{time}}",
     "END": "Finalizar sesión",
     "STATS": {
       "START": "Estadísticas iniciales",
