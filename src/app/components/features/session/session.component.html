@@ -12,11 +12,30 @@
         <span *ngIf="!sessionActive()" @fadeScale
               class="session-status__badge session-status__badge--inactive">{{ 'SESSION.INACTIVE' | translate }}</span>
       </div>
-    </div>
 
-    <p *ngIf="sessionActive() && sessionState.updatedAt() as updatedAt" class="session-updated">
-      {{ 'SESSION.UPDATED_AT' | translate: {time: (updatedAt | date: 'HH:mm')} }}
-    </p>
+      <!-- Управление -->
+      <div class="session-controls">
+        <button (click)="startSession()" *ngIf="!sessionActive()" mat-flat-button>
+          <div class="actions-container">
+            <span>{{ 'SESSION.START' | translate }}</span>
+            <span class="material-symbols-outlined">line_start_arrow_notch</span>
+          </div>
+        </button>
+
+        <ng-container *ngIf="sessionActive()">
+          <button (click)="endSession()" mat-flat-button>
+            <div class="actions-container">
+              <span>{{ 'SESSION.END' | translate }}</span>
+              <span class="material-symbols-outlined">cancel</span>
+            </div>
+          </button>
+        </ng-container>
+
+        <span *ngIf="sessionActive() && sessionState.updatedAt() as updatedAt" class="session-updated">
+          {{ 'SESSION.UPDATED_AT' | translate: {time: (updatedAt | date: 'HH:mm')} }}
+        </span>
+      </div>
+    </div>
 
     <div class="session-progress-bar">
       <mat-progress-bar *ngIf="sessionState.loadingSignal()" color="warn" mode="indeterminate"></mat-progress-bar>
@@ -24,25 +43,6 @@
 
     <div *ngIf="sessionError() as error" class="error-message">
       <p>{{ error }}</p>
-    </div>
-
-    <!-- Управление -->
-    <div class="session-controls">
-      <button (click)="startSession()" *ngIf="!sessionActive()" mat-flat-button>
-        <div class="actions-container">
-          <span>{{ 'SESSION.START' | translate }}</span>
-          <span class="material-symbols-outlined">line_start_arrow_notch</span>
-        </div>
-      </button>
-
-      <ng-container *ngIf="sessionActive()">
-        <button (click)="endSession()" mat-flat-button>
-          <div class="actions-container">
-            <span>{{ 'SESSION.END' | translate }}</span>
-            <span class="material-symbols-outlined">cancel</span>
-          </div>
-        </button>
-      </ng-container>
     </div>
 
     <!-- Статистика -->

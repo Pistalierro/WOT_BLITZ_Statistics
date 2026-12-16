@@ -194,9 +194,10 @@
     "INACTIVE": "🔴 Sesión inactiva",
     "LOADING": "Cargando...",
     "ERROR": "Error",
-    "START": "Iniciar sesión",
+    "START": "Iniciar",
     "UPDATED_AT": "Actualizado a las {{time}}",
-    "END": "Finalizar sesión",
+    "END_CONFIRM": "¿Finalizar la sesión?",
+    "END": "Parar",
     "STATS": {
       "START": "Estadísticas iniciales",
       "INTERMEDIATE": "Resultados intermedios",

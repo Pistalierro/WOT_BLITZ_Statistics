@@ -16,18 +16,25 @@
   }
 
   &-header {
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    position: relative;
-    gap: $gap;
-    margin-bottom: $gap-x2;
+    display: grid;
+    // две равные колонки; minmax(0, ...) не даёт содержимому вытолкнуть сетку за край
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    column-gap: $gap-sm;
+    row-gap: $gap-sm;
+    margin-bottom: $gap;
+    // Карточка отделяет управление сессией от статистики
+    padding: $gap-sm;
+    background: rgba($color-light, 0.05);
+    border: 1px solid rgba($color-light, 0.12);
+    border-radius: $gap-sm;
   }
 
   &-title {
+    grid-column: 1 / -1;
     display: flex;
     align-items: center;
-    gap: $gap;
+    gap: $gap-sm;
 
     span {
       font-size: 2.5rem;
@@ -37,10 +44,15 @@
 
   &-controls {
     display: flex;
-    gap: $gap-xs * 3;
-    margin: $gap 0;
+    grid-column: 2;
+    grid-row: 2;
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+    gap: $gap-xs;
 
     button {
+      width: 100%;
       background: $color-accent !important;
       color: $color-light !important;
       text-transform: uppercase;
@@ -60,37 +72,21 @@
         }
       }
     }
-
-    @include sm {
-      flex-direction: column;
-      button {
-        width: 100%;
-      }
-    }
   }
 
   &-status {
-    min-width: 140px;
+    grid-column: 1;
+    grid-row: 2;
     display: flex;
     align-items: center;
-    justify-content: flex-start;
-    height: $gap-sm * 3;
+    height: 36px; // высота кнопки, чтобы бейдж стоял с ней на одной линии
 
     &__badge {
       padding: $gap-xs $gap-sm;
-      font-size: 1rem;
+      font-size: 0.875rem; // «Сессия неактивна» должна помещаться в половину экрана
       font-weight: bold;
       border-radius: $gap;
-      margin-bottom: $gap-sm;
       transition: opacity 0.2s ease-in-out, transform 0.2s ease-in-out;
-      position: absolute;
-      @include md-min {
-        bottom: -80%;
-      }
-      @include md {
-        bottom: -40%;
-      }
-      left: 0;
 
       &--active {
         background: rgba(0, 255, 0, 0.2);
@@ -368,7 +364,7 @@
 }
 
 .session-updated {
-  text-align: center;
+  color: $color-gray-dark;
   font-size: 0.85rem;
   opacity: 0.6;
 }

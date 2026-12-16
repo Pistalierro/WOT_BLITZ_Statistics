@@ -194,9 +194,10 @@
     "INACTIVE": "🔴 Session Inactive",
     "LOADING": "Loading...",
     "ERROR": "Error",
-    "START": "Start Session",
+    "START": "Start",
     "UPDATED_AT": "Updated at {{time}}",
-    "END": "End Session",
+    "END_CONFIRM": "End the session?",
+    "END": "Stop",
     "STATS": {
       "START": "Starting Statistics",
       "INTERMEDIATE": "Intermediate Results",

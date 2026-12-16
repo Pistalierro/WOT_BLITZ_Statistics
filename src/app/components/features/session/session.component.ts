@@ -14,7 +14,7 @@ import {ANIMATIONS} from '../../../shared/helpers/animations';
 import {MATERIAL_MODULES} from '../../../shared/helpers/material-providers';
 import {OdometerDirective} from '../../../shared/directives/odometer.directive';
 import {sanitizeUrl} from '../../../shared/helpers/utils';
-import {TranslatePipe} from '@ngx-translate/core';
+import {TranslatePipe, TranslateService} from '@ngx-translate/core';
 import {UtilsService} from '../../../shared/utils.service';
 
 
@@ -57,6 +57,7 @@ export class SessionComponent implements OnInit, OnDestroy {
   private sessionMonitoring = inject(SessionMonitoringService);
   private sessionUtils = inject(SessionUtilsService);
   private playerStore = inject(PlayerStoreService);
+  private translate = inject(TranslateService);
 
   constructor() {
     effect(() => {
@@ -87,6 +88,9 @@ export class SessionComponent implements OnInit, OnDestroy {
   }
 
   async endSession(): Promise<void> {
+    // Кнопка на виду, а завершённую сессию не вернуть
+    if (!confirm(this.translate.instant('SESSION.END_CONFIRM'))) return;
+
     await this.sessionActions.endSession();
   }
 

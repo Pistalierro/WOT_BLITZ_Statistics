@@ -194,9 +194,10 @@
     "INACTIVE": "🔴 Sitzung inaktiv",
     "LOADING": "Laden...",
     "ERROR": "Fehler",
-    "START": "Sitzung starten",
+    "START": "Start",
     "UPDATED_AT": "Aktualisiert um {{time}}",
-    "END": "Sitzung beenden",
+    "END_CONFIRM": "Sitzung beenden?",
+    "END": "Stop",
     "STATS": {
       "START": "Startstatistik",
       "INTERMEDIATE": "Zwischenergebnisse",
