@@ -9,6 +9,11 @@ html, body {
   height: 100%;
 }
 
+// Этот цвет виден за краем страницы, когда её оттягивают пальцем (иначе белый)
+html {
+  background-color: $color-deep-dark;
+}
+
 app-root, .mat-sidenav-container {
   display: flex;
   flex-direction: column;
