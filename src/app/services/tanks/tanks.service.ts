@@ -34,9 +34,11 @@ export class TanksService {
   private tanksDataService = inject(TanksDataService);
   private playerStoreService = inject(PlayerStoreService);
   private wn8Service = inject(WN8Service);
+  /** Первая загрузка из кэша. Нужна при холодном старте сразу на странице танка */
+  private readonly cacheLoaded: Promise<void>;
 
   constructor() {
-    void this.initData();
+    this.cacheLoaded = this.initData();
 
     effect(() => {
       const accountId = this.playerStoreService.accountIdSignal();
@@ -181,6 +183,7 @@ export class TanksService {
 
   async getSelectedTanksStatistics(tankId: number): Promise<void> {
     try {
+      await this.cacheLoaded;
       const playerTankList = this.tanksList();
 
       if (!playerTankList?.length) {
