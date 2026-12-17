@@ -1,5 +1,5 @@
 import {inject, Injectable} from '@angular/core';
-import {NavigationEnd, Router} from '@angular/router';
+import {NavigationEnd, Router, UrlTree} from '@angular/router';
 import {filter, fromEvent} from 'rxjs';
 
 interface LastPage {
@@ -14,25 +14,23 @@ const MAX_AGE_MS = 24 * 60 * 60 * 1000;
 export class LastPageService {
   private router = inject(Router);
 
-  init(): void {
-    // Читаем до первой навигации, иначе /home перезапишет адрес
-    const savedUrl = this.read();
-    let isFirstNavigation = true;
+  /** Читаем до первой навигации, иначе /home перезапишет адрес */
+  private launchUrl: string | null = this.isStandalone() ? this.read() : null;
 
+  /**
+   * Куда вести при запуске приложения: на сохранённую страницу, минуя главную.
+   * Отдаётся один раз, чтобы поздний переход на «/» не увёл человека назад.
+   */
+  takeLaunchUrl(): UrlTree | null {
+    const url = this.launchUrl;
+    this.launchUrl = null;
+    return url && url !== '/home' ? this.router.parseUrl(url) : null;
+  }
+
+  init(): void {
     this.router.events.pipe(
       filter((event): event is NavigationEnd => event instanceof NavigationEnd)
-    ).subscribe(({urlAfterRedirects}) => {
-      const isLaunch = isFirstNavigation;
-      isFirstNavigation = false;
-
-      if (isLaunch && this.isStandalone() && urlAfterRedirects === '/home' && savedUrl && savedUrl !== '/home') {
-        this.router.navigateByUrl(savedUrl)
-          .catch(err => console.warn('Не удалось открыть последнюю страницу:', err));
-        return;
-      }
-
-      this.save(urlAfterRedirects);
-    });
+    ).subscribe(({urlAfterRedirects}) => this.save(urlAfterRedirects));
 
     // Сутки отсчитываем от сворачивания, а не от последнего перехода
     fromEvent(document, 'visibilitychange').pipe(

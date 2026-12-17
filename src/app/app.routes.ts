@@ -1,11 +1,14 @@
+import {inject} from '@angular/core';
 import {Routes} from '@angular/router';
+import {LastPageService} from './shared/services/last-page.service';
 import {HomeComponent} from './components/features/home/home.component';
 import {authGuard} from './guards/auth.guard';
 import {clanResolver} from './resolvers/clan.resolver';
 import {tankResolver} from './resolvers/tank.resolver';
 
 export const routes: Routes = [
-  {path: '', redirectTo: 'home', pathMatch: 'full'},
+  // Установленное приложение сразу открывается на странице прошлого раза, без показа главной
+  {path: '', redirectTo: () => inject(LastPageService).takeLaunchUrl() ?? '/home', pathMatch: 'full'},
   {path: 'home', component: HomeComponent},
   {
     path: 'players',
