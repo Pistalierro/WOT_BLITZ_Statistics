@@ -106,6 +106,10 @@
 
   </mat-sidenav>
   <div class="content-container">
+    <div *ngIf="showNavLoading()" class="nav-loading" role="status">
+      <mat-progress-bar color="warn" mode="indeterminate"></mat-progress-bar>
+      <span class="nav-loading__text">{{ 'COMMON.LOADING' | translate }}</span>
+    </div>
     <router-outlet></router-outlet>
   </div>
   <app-footer></app-footer>

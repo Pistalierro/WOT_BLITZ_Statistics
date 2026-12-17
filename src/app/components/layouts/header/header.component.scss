@@ -130,6 +130,21 @@ mat-toolbar {
   }
 }
 
+.nav-loading {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  text-align: center;
+
+  &__text {
+    display: block;
+    margin-top: $gap-sm;
+    color: $color-light;
+  }
+}
+
 .content-container {
   position: relative;
   min-height: calc(100vh - 210px);

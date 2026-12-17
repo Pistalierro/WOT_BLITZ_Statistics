@@ -270,6 +270,7 @@
     "NO_RESULTS": "No hay datos que coincidan con el filtro \"{{ value }}\""
   },
   "COMMON": {
+    "LOADING": "Cargando...",
     "BACK": "Volver"
   },
   "APP": {

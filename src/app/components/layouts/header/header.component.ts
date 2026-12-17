@@ -1,6 +1,8 @@
-import {Component, inject, ViewChild} from '@angular/core';
+import {Component, computed, inject, ViewChild} from '@angular/core';
 import {MATERIAL_MODULES} from '../../../shared/helpers/material-providers';
-import {RouterLink, RouterLinkActive, RouterOutlet} from '@angular/router';
+import {NavigationCancel, NavigationEnd, NavigationError, NavigationStart, Router, RouterLink, RouterLinkActive, RouterOutlet} from '@angular/router';
+import {toSignal} from '@angular/core/rxjs-interop';
+import {distinctUntilChanged, filter, map, merge, of, switchMap, timer} from 'rxjs';
 import {MatSidenav} from '@angular/material/sidenav';
 import {NgForOf, NgIf} from '@angular/common';
 import {MatDialog} from '@angular/material/dialog';
@@ -25,6 +27,29 @@ export class HeaderComponent {
   nickname$ = this.authService.nicknameSignal;
   languages = LANGUAGES;
   private translate = inject(TranslateService);
+  private router = inject(Router);
+
+  /** Полоска только если переход затянулся: быстрые переходы не должны мигать */
+  isNavigating = toSignal(
+    this.router.events.pipe(
+      filter(e => e instanceof NavigationStart || e instanceof NavigationEnd
+        || e instanceof NavigationCancel || e instanceof NavigationError),
+      map(e => e instanceof NavigationStart),
+      switchMap(started => started ? timer(200).pipe(map(() => true)) : of(false)),
+      distinctUntilChanged()
+    ),
+    {initialValue: false}
+  );
+
+  /** Пока открыто окно входа, переход ждёт человека, а не загрузку: полоска не нужна */
+  private isDialogOpen = toSignal(
+    merge(
+      this.dialog.afterOpened.pipe(map(() => true)),
+      this.dialog.afterAllClosed.pipe(map(() => false))
+    ),
+    {initialValue: false}
+  );
+  showNavLoading = computed(() => this.isNavigating() && !this.isDialogOpen());
   currentLanguage = this.translate.currentLang || 'en';
 
   toggleSidenav(): void {
